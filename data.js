@@ -10,7 +10,7 @@ window.PRESENTATION_DATA = {
     sigla: "MIDR",
     diretoria: "Diretoria de Orçamento e Finanças (DIORF)",
     evento: "Reunião Comitê Governança",
-    localData: "Brasília, Novembro de 2025",
+    localData: "Brasília, Dezembro de 2026",
     notaCorte: "Obs.: Dados de 2026 até 6 de novembro",
     notaLeitura: "Valores estimados a partir da leitura gráfica das séries oficiais da apresentação DIORF/MIDR."
   },
@@ -33,7 +33,7 @@ window.PRESENTATION_DATA = {
       chapter: "abertura",
       title: "Reunião Comitê Governança",
       subtitle: "Ministério da Integração e do Desenvolvimento Regional",
-      dateLocation: "BRASÍLIA, NOVEMBRO DE 2025",
+      dateLocation: "BRASÍLIA, DEZEMBRO DE 2026",
       badge: "Governo do Brasil • Do lado do povo brasileiro",
       contextTitle: "Comitê de Governança — MIDR",
       contextBody: "Apresentação executiva da Diretoria de Orçamento e Finanças (DIORF), vinculada à Secretaria-Executiva do MIDR, consolidando a evolução orçamentária das principais ações ministeriais e dos Restos a Pagar (RAP)."
