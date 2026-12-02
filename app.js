@@ -623,5 +623,8 @@
   }, { passive: true });
 
   initNavigation();
-  renderSlide(0);
+  const params = new URLSearchParams(window.location.search);
+  const reqSlide = parseInt(params.get("slide"), 10);
+  const startIdx = !isNaN(reqSlide) && reqSlide >= 1 && reqSlide <= DATA.slides.length ? reqSlide - 1 : 0;
+  renderSlide(startIdx);
 })();
