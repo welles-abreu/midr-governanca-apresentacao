@@ -162,7 +162,7 @@
           <button class="btn btn--primary" id="btnPlay" type="button">▶ Reproduzir</button>
           <button class="btn" id="btnRestart" type="button">↺ Reiniciar</button>
           <button class="btn is-active" id="btnVoice" type="button">🔊 Narração: ON</button>
-          <span class="time-code" id="timeCode">00:00 / 00:40</span>
+          <span class="time-code" id="timeCode">00:00 / 01:18</span>
         </div>
         <div class="ctrl-group">
           <button class="btn" id="btnExport" type="button">⬇ Baixar Vídeo (.webm)</button>
@@ -176,53 +176,53 @@
     const SCENES = [
       {
         title: "1. Visão Geral do Método",
-        duration: 8,
+        duration: 15,
         kicker: "CENA 01 • METODOLOGIA COM IA",
         heading: "Do PDF Estático à Web Interativa",
         body: "O infográfico documenta como 17 slides estáticos viraram uma apresentação viva em HTML, CSS e JavaScript puro, sem dependências pesadas.",
         nodes: ["PDF Base", "Leitura IA", "Web App", "GitHub"],
         activeStep: 1,
-        caption: "Este tutorial explica o infográfico metodológico: como transformar apresentações estáticas em experiências web interativas com IA."
+        caption: "Este tutorial explica o infográfico metodológico: como transformar uma apresentação estática em PDF em uma aplicação web interativa com apoio de Inteligência Artificial."
       },
       {
         title: "2. Leitura & Dados Reais",
-        duration: 8,
+        duration: 16,
         kicker: "CENA 02 • ETAPAS 1 E 2 DO FLUXO",
         heading: "Extração Visual + Curadoria Oficial",
         body: "A IA leu os gráficos de barras contra as grades dos eixos Y e pesquisou informações reais das ações 2000, 22BO, 00SX, 1211 e RPs.",
         nodes: ["Visão PDF", "Checagem", "Gov.br", "Contexto"],
         activeStep: 2,
-        caption: "Nas etapas 1 e 2, combinamos leitura visual dos gráficos com pesquisa em fontes oficiais para garantir fidelidade técnica."
+        caption: "Nas etapas um e dois, combinamos leitura visual precisa dos gráficos com pesquisa em fontes oficiais do governo para enriquecer o contexto de cada ação sem inventar dados."
       },
       {
         title: "3. Design & Interatividade",
-        duration: 8,
+        duration: 16,
         kicker: "CENA 03 • ETAPAS 3 E 4 DO FLUXO",
         heading: "Gráficos 3D SVG & Painéis Power BI",
         body: "Construímos barras 3D isométricas animadas, tooltips com cálculo de percentual empenhado, setas discretas e links diretos para o Power BI.",
         nodes: ["Design", "3D SVG", "Tooltips", "Power BI"],
         activeStep: 3,
-        caption: "Nas etapas 3 e 4, aplicamos a identidade do Governo do Brasil e gráficos 3D interativos com acesso direto aos painéis Power BI."
+        caption: "Nas etapas três e quatro, aplicamos a identidade visual do Governo do Brasil, gráficos 3D em SVG, tooltips dinâmicos e acesso direto aos painéis em Power BI."
       },
       {
         title: "4. QA & Publicação Contínua",
-        duration: 8,
+        duration: 16,
         kicker: "CENA 04 • ETAPAS 5 E 6 DO FLUXO",
         heading: "Validação Real, GitHub Pages e Teams",
         body: "Após testar em navegador real sem erros, publicamos no GitHub Pages com .nojekyll e agentes.md, pronto para fixar como guia Site no Teams.",
         nodes: ["Browser QA", ".nojekyll", "Pages", "Teams"],
         activeStep: 4,
-        caption: "Nas etapas 5 e 6, validamos no navegador, criamos o guia agentes.md e publicamos no GitHub Pages para uso no Microsoft Teams."
+        caption: "Nas etapas cinco e seis, validamos tudo em navegador real, documentamos o projeto no arquivo agentes.md e publicamos no GitHub Pages para uso imediato no Microsoft Teams."
       },
       {
         title: "5. Como Replicar",
-        duration: 8,
+        duration: 15,
         kicker: "CENA 05 • PLAYBOOK REUTILIZÁVEL",
         heading: "Replique em 5 Passos com o Prompt Modelo",
         body: "No final do infográfico, copie o Prompt Modelo pronto, anexe seu próximo PDF ou PPTX e repita o fluxo com identidade oficial e QA.",
         nodes: ["Anexar PDF", "Diretrizes", "Validar", "Publicar"],
         activeStep: 4,
-        caption: "Para replicar em outras apresentações, basta copiar o Prompt Modelo no infográfico e anexar o novo material-base."
+        caption: "Para replicar essa experiência em novas reuniões, acesse o infográfico, copie o Prompt Modelo pronto e anexe o novo material-base da sua diretoria."
       }
     ];
 
@@ -243,6 +243,8 @@
     let voiceEnabled = true;
     let lastTimestamp = null;
     let lastSpokenScene = -1;
+    let isSpeakingScene = false;
+    let currentUtterance = null;
 
     function fmt(sec) {
       const s = Math.floor(sec);
@@ -254,25 +256,64 @@
     function getSceneAt(t) {
       let acc = 0;
       for (let i = 0; i < SCENES.length; i++) {
-        if (t < acc + SCENES[i].duration || i === SCENES.length - 1) {
-          return { index: i, localTime: t - acc, scene: SCENES[i] };
+        const end = acc + SCENES[i].duration;
+        if (t < end || i === SCENES.length - 1) {
+          return { index: i, start: acc, end, localTime: t - acc, scene: SCENES[i] };
         }
-        acc += SCENES[i].duration;
+        acc = end;
+      }
+    }
+
+    function stopSpeech() {
+      isSpeakingScene = false;
+      currentUtterance = null;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
     }
 
     function speakScene(index) {
-      if (!voiceEnabled || !("speechSynthesis" in window)) return;
+      if (!voiceEnabled || !("speechSynthesis" in window)) {
+        isSpeakingScene = false;
+        return;
+      }
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(SCENES[index].caption);
       utter.lang = "pt-BR";
-      utter.rate = 1.05;
+      utter.rate = 0.98;
+      isSpeakingScene = true;
+      currentUtterance = utter;
+      utter.onend = () => {
+        if (currentUtterance === utter) isSpeakingScene = false;
+      };
+      utter.onerror = () => {
+        if (currentUtterance === utter) isSpeakingScene = false;
+      };
       window.speechSynthesis.speak(utter);
+    }
+
+    function drawWrappedCentered(text, cx, startY, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      const lines = [];
+      for (const w of words) {
+        const test = line + w + " ";
+        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+          lines.push(line.trim());
+          line = w + " ";
+        } else {
+          line = test;
+        }
+      }
+      if (line.trim()) lines.push(line.trim());
+      lines.slice(0, 2).forEach((ln, idx) => {
+        ctx.fillText(ln, cx, startY + idx * lineHeight);
+      });
     }
 
     function drawFrame(t) {
       const { index, localTime, scene } = getSceneAt(t);
-      const progress = Math.min(1, localTime / 1.0);
+      const progress = Math.min(1, localTime / 1.1);
       const ease = 1 - Math.pow(1 - progress, 3);
 
       const grad = ctx.createLinearGradient(0, 0, 1280, 720);
@@ -281,7 +322,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1280, 720);
 
-      // Barra superior colorida
       const barColors = ["#1351b4", "#00a859", "#ffd100", "#e61e2a"];
       barColors.forEach((c, i) => {
         ctx.fillStyle = c;
@@ -290,18 +330,17 @@
 
       ctx.fillStyle = "#00e075";
       ctx.font = "700 18px 'JetBrains Mono', monospace";
-      ctx.fillText(scene.kicker, 72, 95);
+      ctx.fillText(scene.kicker, 72, 92);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "700 48px 'Fraunces', Georgia, serif";
-      ctx.fillText(scene.heading, 72, 160);
+      ctx.fillText(scene.heading, 72, 158);
 
-      // Texto
       ctx.fillStyle = "rgba(255,255,255,0.88)";
       ctx.font = "500 24px 'Plus Jakarta Sans', sans-serif";
       const words = scene.body.split(" ");
       let line = "";
-      let y = 224;
+      let y = 222;
       for (const w of words) {
         const test = line + w + " ";
         if (ctx.measureText(test).width > 1100) {
@@ -314,17 +353,15 @@
       }
       ctx.fillText(line, 72, y);
 
-      // Diagrama de fluxo animado (4 nós horizontais)
       const startX = 110;
       const boxW = 220;
       const gap = 65;
-      const boxY = 385;
+      const boxY = 380;
 
       scene.nodes.forEach((label, idx) => {
         const bx = startX + idx * (boxW + gap);
         const nodeProgress = Math.max(0, Math.min(1, (ease * 4 - idx * 0.45)));
 
-        // Conector
         if (idx < scene.nodes.length - 1) {
           ctx.strokeStyle = "rgba(255, 209, 0, 0.7)";
           ctx.lineWidth = 4;
@@ -357,16 +394,15 @@
       });
       ctx.textAlign = "left";
 
-      // Legendas (Subtitles)
       ctx.fillStyle = "rgba(5, 17, 38, 0.88)";
       ctx.beginPath();
-      ctx.roundRect(64, 595, 1152, 82, 16);
+      ctx.roundRect(64, 578, 1152, 104, 16);
       ctx.fill();
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(scene.caption, 640, 644, 1080);
+      drawWrappedCentered(scene.caption, 640, 620, 1080, 30);
       ctx.textAlign = "left";
 
       scrubberFill.style.width = `${(t / TOTAL_DURATION) * 100}%`;
@@ -378,22 +414,30 @@
 
     function loop(ts) {
       if (!isPlaying) { lastTimestamp = null; return; }
+      const info = getSceneAt(currentTime);
+
+      if (info.index !== lastSpokenScene) {
+        lastSpokenScene = info.index;
+        speakScene(info.index);
+      }
+
       if (lastTimestamp !== null) {
         const dt = (ts - lastTimestamp) / 1000;
-        currentTime += dt;
+        const nextT = currentTime + dt;
+        if (voiceEnabled && isSpeakingScene && nextT >= info.end - 0.12) {
+          currentTime = info.end - 0.12;
+        } else {
+          currentTime = nextT;
+        }
+
         if (currentTime >= TOTAL_DURATION) {
           currentTime = TOTAL_DURATION;
           isPlaying = false;
           btnPlay.textContent = "▶ Reproduzir";
-          window.speechSynthesis?.cancel();
+          stopSpeech();
         }
       }
       lastTimestamp = ts;
-      const { index } = getSceneAt(currentTime);
-      if (index !== lastSpokenScene && isPlaying) {
-        lastSpokenScene = index;
-        speakScene(index);
-      }
       drawFrame(currentTime);
       if (isPlaying) requestAnimationFrame(loop);
     }
@@ -406,7 +450,7 @@
         lastSpokenScene = -1;
         requestAnimationFrame(loop);
       } else {
-        window.speechSynthesis?.cancel();
+        stopSpeech();
       }
     }
 
@@ -419,16 +463,21 @@
 
     chaptersEl.querySelectorAll(".chap-btn").forEach((b) => {
       b.addEventListener("click", () => {
+        stopSpeech();
         currentTime = Number(b.dataset.start);
         lastSpokenScene = -1;
         drawFrame(currentTime);
-        if (isPlaying) speakScene(Number(b.dataset.idx));
+        if (isPlaying) {
+          lastSpokenScene = Number(b.dataset.idx);
+          speakScene(lastSpokenScene);
+        }
       });
     });
 
     btnPlay.addEventListener("click", togglePlay);
     document.getElementById("stageWrap").addEventListener("click", togglePlay);
     btnRestart.addEventListener("click", () => {
+      stopSpeech();
       currentTime = 0;
       lastSpokenScene = -1;
       drawFrame(0);
@@ -438,9 +487,10 @@
       voiceEnabled = !voiceEnabled;
       btnVoice.classList.toggle("is-active", voiceEnabled);
       btnVoice.textContent = voiceEnabled ? "🔊 Narração: ON" : "🔇 Narração: OFF";
-      if (!voiceEnabled) window.speechSynthesis?.cancel();
+      if (!voiceEnabled) stopSpeech();
     });
     scrubber.addEventListener("click", (e) => {
+      stopSpeech();
       const rect = scrubber.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       currentTime = ratio * TOTAL_DURATION;
@@ -467,16 +517,21 @@
         btnExport.textContent = "⬇ Baixar Vídeo (.webm)";
         btnExport.disabled = false;
       };
+      stopSpeech();
       currentTime = 0;
+      lastSpokenScene = -1;
       isPlaying = true;
       btnPlay.textContent = "⏸ Pausar";
       btnExport.textContent = "⏺ Gravando...";
       btnExport.disabled = true;
       recorder.start();
       requestAnimationFrame(loop);
-      setTimeout(() => {
-        if (recorder.state === "recording") recorder.stop();
-      }, TOTAL_DURATION * 1000 + 300);
+      const checkDone = setInterval(() => {
+        if (!isPlaying && recorder.state === "recording") {
+          clearInterval(checkDone);
+          recorder.stop();
+        }
+      }, 400);
     });
 
     drawFrame(0);
