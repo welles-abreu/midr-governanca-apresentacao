@@ -197,6 +197,24 @@
   </div>
 
   <script>
+    // Pré-carregamento das imagens reais dos slides
+    const SLIDE_IMAGES = {};
+    const IMG_PATHS = {
+      s01: "assets/slides/slide-01.png",
+      s03: "assets/slides/slide-03.png",
+      s05: "assets/slides/slide-05.png",
+      s06: "assets/slides/slide-06.png",
+      s09: "assets/slides/slide-09.png",
+      s12: "assets/slides/slide-12.png",
+      s15: "assets/slides/slide-15.png",
+      s16: "assets/slides/slide-16.png"
+    };
+    Object.entries(IMG_PATHS).forEach(([k, src]) => {
+      const img = new Image();
+      img.src = src;
+      SLIDE_IMAGES[k] = img;
+    });
+
     const SCENES = [
       {
         title: "1. Abertura & DIORF",
@@ -204,8 +222,13 @@
         kicker: "CENA 01 • GOVERNO DO BRASIL • MIDR",
         heading: "Reunião Comitê de Governança",
         body: "Consolidação executiva da Diretoria de Orçamento e Finanças (DIORF) sobre a execução orçamentária de 2023 a 2026 (até 6 de novembro).",
-        bars: [65, 78, 92, 100],
-        labels: ["2023", "2024", "2025", "2026"],
+        slides: [
+          { img: "s01", label: "SLIDE 01 • CAPA OFICIAL", tStart: 0, focus: { x: 0.20, y: 0.14, w: 0.13, h: 0.11, tag: "GOVERNO DO BRASIL" } }
+        ],
+        highlights: [
+          { label: "HORIZONTE", value: "2023–2026", tStart: 4.5, tEnd: 14 },
+          { label: "TOTAL DE SLIDES", value: "17 slides", tStart: 1.5, tEnd: 9 }
+        ],
         caption: "Bem-vindo ao resumo guiado da apresentação do Comitê de Governança da Diretoria de Orçamento e Finanças do MIDR, consolidando a evolução orçamentária de 2023 até 6 de novembro de 2026."
       },
       {
@@ -214,8 +237,14 @@
         kicker: "CENA 02 • CUSTEIO E DEFESA CIVIL",
         heading: "Ação 2000 e Ação 22BO (Emergências)",
         body: "Ação 2000 mantém a administração direta (R$ 120 mi em 2026). A Ação 22BO atende desastres via S2iD/CPDC, com pico extraordinário de R$ 3,05 bi em 2024.",
-        bars: [102, 305, 92, 168],
-        labels: ["2023", "2024", "2025", "2026"],
+        slides: [
+          { img: "s03", label: "SLIDE 03 • AÇÃO 2000 (ADMIN. DIRETA)", tStart: 0, focus: { x: 0.59, y: 0.14, w: 0.13, h: 0.10, tag: "R$ 120 mi (2026)" } },
+          { img: "s05", label: "SLIDE 05 • AÇÃO 22BO (DOT. EXTRAORDINÁRIA)", tStart: 7.2, focus: { x: 0.59, y: 0.14, w: 0.13, h: 0.10, tag: "R$ 3,05 bi (2024)" } }
+        ],
+        highlights: [
+          { label: "AÇÃO 2000 (2026)", value: "R$ 120 mi", tStart: 2.0, tEnd: 7.2 },
+          { label: "PICO 22BO (2024)", value: "R$ 3,05 bi", tStart: 7.2, tEnd: 16 }
+        ],
         caption: "A Ação 2000 garante a manutenção administrativa do ministério, chegando a 120 milhões em 2026. Já a Ação 22BO atende emergências da Defesa Civil, com pico extraordinário de 3,05 bilhões em 2024."
       },
       {
@@ -224,8 +253,13 @@
         kicker: "CENA 03 • DESENVOLVIMENTO LOCAL",
         heading: "Ação 00SX — Todos RPs vs. Emendas",
         body: "Apoia projetos produtivos e infraestrutura local nos territórios da PNDR. Em 2026, soma R$ 3,50 bi em dotação, com forte participação dos RPs 6, 7 e 8.",
-        bars: [418, 222, 333, 350],
-        labels: ["2023", "2024", "2025", "2026"],
+        slides: [
+          { img: "s06", label: "SLIDE 06 • AÇÃO 00SX (TODOS RPs)", tStart: 0, focus: { x: 0.59, y: 0.14, w: 0.13, h: 0.10, tag: "R$ 3,50 bi (2026)" } }
+        ],
+        highlights: [
+          { label: "DOTAÇÃO 2026", value: "R$ 3,50 bi", tStart: 2.0, tEnd: 9.0 },
+          { label: "EMENDAS", value: "RPs 6, 7 e 8", tStart: 9.0, tEnd: 16 }
+        ],
         caption: "Na Ação 00SX, voltada ao desenvolvimento sustentável local integrado via Transferegov, acompanhamos os recursos discricionários do RP 2 e o peso das emendas parlamentares nos RPs 6, 7 e 8."
       },
       {
@@ -234,8 +268,13 @@
         kicker: "CENA 04 • AMAZÔNIA E FRONTEIRAS",
         heading: "Ação 1211 — Programa Calha Norte",
         body: "Transferido para a gestão civil do MIDR em janeiro de 2025. O orçamento saltou +74,8% entre 2025 (R$ 655 mi) e 2026 (R$ 1,15 bi).",
-        bars: [0, 0, 65.5, 114.5],
-        labels: ["2023", "2024", "2025", "2026"],
+        slides: [
+          { img: "s09", label: "SLIDE 09 • AÇÃO 1211 (CALHA NORTE)", tStart: 0, focus: { x: 0.72, y: 0.14, w: 0.11, h: 0.10, tag: "+74,8% em 2026" } }
+        ],
+        highlights: [
+          { label: "CRESCIMENTO", value: "+74,8%", tStart: 4.5, tEnd: 10.5 },
+          { label: "DOTAÇÃO 2026", value: "R$ 1,15 bi", tStart: 9.0, tEnd: 15 }
+        ],
         caption: "Transferida para a gestão civil do MIDR em janeiro de 2025, a Ação 1211 do Programa Calha Norte apresentou crescimento de 74,8% em 2026, ultrapassando 1,14 bilhão de reais."
       },
       {
@@ -244,8 +283,13 @@
         kicker: "CENA 05 • VISÃO CONSOLIDADA MIDR",
         heading: "Restos a Pagar (RAP) — Todo MIDR",
         body: "O estoque de RAP inscrito (R$ 15,7 bi em 2026) supera a dotação anual (R$ 11,5 bi), refletindo obras plurianuais e emendas em execução.",
-        bars: [145, 169, 150, 157],
-        labels: ["2023", "2024", "2025", "2026"],
+        slides: [
+          { img: "s12", label: "SLIDE 12 • EVOLUÇÃO RAP (TODO MIDR)", tStart: 0, focus: { x: 0.56, y: 0.14, w: 0.12, h: 0.10, tag: "R$ 15,7 bi RAP" } }
+        ],
+        highlights: [
+          { label: "RAP INSCRITO 2026", value: "R$ 15,7 bi", tStart: 3.0, tEnd: 9.5 },
+          { label: "LOA + CRÉDITOS", value: "R$ 11,5 bi", tStart: 8.5, tEnd: 15 }
+        ],
         caption: "Na visão consolidada de todo o MIDR, o estoque de Restos a Pagar inscritos em 2026 alcança 15,7 bilhões de reais frente a 11,5 bilhões da dotação anual, exigindo monitoramento contínuo."
       },
       {
@@ -254,8 +298,14 @@
         kicker: "CENA 06 • TRANSPARÊNCIA ATIVA",
         heading: "Painel Irrigação & Painel PLOAs",
         body: "Nos slides 15 e 16, clique diretamente nos cards à direita para abrir os relatórios interativos no Power BI da Subfunção 607 e da Série PLOAs.",
-        bars: [85, 95, 110, 130],
-        labels: ["BI 607", "PLOAs", "DIORF", "MIDR"],
+        slides: [
+          { img: "s15", label: "SLIDE 15 • PAINEL IRRIGAÇÃO (BI 607)", tStart: 0, focus: { x: 0.52, y: 0.20, w: 0.41, h: 0.62, tag: "CLIQUE NO CARD BI" } },
+          { img: "s16", label: "SLIDE 16 • PAINEL PLOAs (MIDR)", tStart: 6.5, focus: { x: 0.52, y: 0.20, w: 0.41, h: 0.62, tag: "SÉRIE PLOAs MIDR" } }
+        ],
+        highlights: [
+          { label: "IRRIGAÇÃO", value: "Subfunção 607", tStart: 2.0, tEnd: 7.5 },
+          { label: "SÉRIE HISTÓRICA", value: "Painel PLOAs", tStart: 7.5, tEnd: 14 }
+        ],
         caption: "Por fim, os slides 15 e 16 oferecem acesso direto aos painéis interativos em Power BI da Subfunção 607 de Irrigação e da Série de dados PLOAs do MIDR."
       }
     ];
@@ -317,16 +367,12 @@
       utter.rate = 0.98;
       isSpeakingScene = true;
       currentUtterance = utter;
-      utter.onend = () => {
-        if (currentUtterance === utter) isSpeakingScene = false;
-      };
-      utter.onerror = () => {
-        if (currentUtterance === utter) isSpeakingScene = false;
-      };
+      utter.onend = () => { if (currentUtterance === utter) isSpeakingScene = false; };
+      utter.onerror = () => { if (currentUtterance === utter) isSpeakingScene = false; };
       window.speechSynthesis.speak(utter);
     }
 
-    function drawWrappedCentered(text, cx, startY, maxWidth, lineHeight) {
+    function drawWrapped(text, x, startY, maxWidth, lineHeight, maxLines) {
       const words = text.split(" ");
       let line = "";
       const lines = [];
@@ -340,100 +386,161 @@
         }
       }
       if (line.trim()) lines.push(line.trim());
-      lines.slice(0, 2).forEach((ln, idx) => {
-        ctx.fillText(ln, cx, startY + idx * lineHeight);
+      lines.slice(0, maxLines).forEach((ln, idx) => {
+        ctx.fillText(ln, x, startY + idx * lineHeight);
       });
     }
 
     function drawFrame(t) {
       const { index, localTime, scene } = getSceneAt(t);
-      const progress = Math.min(1, localTime / 1.1);
+      const progress = Math.min(1, localTime / 0.85);
       const ease = 1 - Math.pow(1 - progress, 3);
+      const pulse = 0.5 + 0.5 * Math.sin(localTime * 5.2);
 
+      // Fundo institucional
       const grad = ctx.createLinearGradient(0, 0, 1280, 720);
       grad.addColorStop(0, "#071d41");
       grad.addColorStop(1, "#0d387a");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1280, 720);
 
-      ctx.save();
-      ctx.globalAlpha = 0.16;
-      ctx.fillStyle = "#00a859";
-      ctx.beginPath(); ctx.arc(1180, 120, 180, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#ffd100";
-      ctx.beginPath(); ctx.arc(1220, 340, 120, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#e61e2a";
-      ctx.fillRect(1080, 480, 200, 240);
-      ctx.restore();
-
-      const barColors = ["#00a859", "#ffd100", "#1351b4", "#e61e2a"];
-      barColors.forEach((c, i) => {
+      // Faixa Brasil superior
+      ["#00a859", "#ffd100", "#1351b4", "#e61e2a"].forEach((c, i) => {
         ctx.fillStyle = c;
         ctx.fillRect(i * 320, 0, 320, 8);
       });
 
+      // Coluna esquerda: texto + KPIs em destaque sincronizados com o áudio
       ctx.fillStyle = "#ffd100";
-      ctx.font = "700 18px 'JetBrains Mono', monospace";
-      ctx.fillText(scene.kicker, 72, 92);
+      ctx.font = "700 16px 'JetBrains Mono', monospace";
+      ctx.fillText(scene.kicker, 56, 76);
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "700 48px 'Fraunces', Georgia, serif";
-      ctx.fillText(scene.heading, 72, 158);
+      ctx.font = "700 38px 'Fraunces', Georgia, serif";
+      drawWrapped(scene.heading, 56, 126, 445, 44, 2);
 
       ctx.fillStyle = "rgba(255,255,255,0.88)";
-      ctx.font = "500 24px 'Plus Jakarta Sans', sans-serif";
-      const words = scene.body.split(" ");
-      let line = "";
-      let y = 222;
-      for (const w of words) {
-        const test = line + w + " ";
-        if (ctx.measureText(test).width > 620) {
-          ctx.fillText(line, 72, y);
-          line = w + " ";
-          y += 36;
-        } else {
-          line = test;
+      ctx.font = "500 20px 'Plus Jakarta Sans', sans-serif";
+      drawWrapped(scene.body, 56, 224, 445, 29, 5);
+
+      // Cards de Números em Destaque (pulsam quando referidos pelo áudio)
+      scene.highlights.forEach((hl, idx) => {
+        const isHot = localTime >= hl.tStart && localTime <= hl.tEnd;
+        const hx = 56 + idx * 226;
+        const hy = 415;
+        const hw = 212;
+        const hh = 96;
+
+        ctx.save();
+        if (isHot) {
+          ctx.shadowColor = "rgba(255, 209, 0, 0.55)";
+          ctx.shadowBlur = 18 + pulse * 10;
         }
-      }
-      ctx.fillText(line, 72, y);
-
-      ctx.fillStyle = "rgba(255,255,255,0.08)";
-      ctx.strokeStyle = "rgba(255,255,255,0.18)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(745, 125, 460, 415, 22);
-      ctx.fill();
-      ctx.stroke();
-
-      const maxVal = Math.max(...scene.bars, 100);
-      const colors = ["#2563eb", "#00a859", "#ea580c", "#ffd100"];
-      scene.bars.forEach((val, idx) => {
-        const bx = 790 + idx * 98;
-        const fullH = (val / maxVal) * 255;
-        const h = fullH * ease;
-        const by = 455 - h;
-        ctx.fillStyle = colors[idx % colors.length];
+        ctx.fillStyle = isHot ? "rgba(255, 209, 0, 0.16)" : "rgba(255, 255, 255, 0.08)";
+        ctx.strokeStyle = isHot ? "#ffd100" : "rgba(255, 255, 255, 0.20)";
+        ctx.lineWidth = isHot ? 3 : 1.5;
         ctx.beginPath();
-        ctx.roundRect(bx, by, 58, Math.max(4, h), 8);
+        ctx.roundRect(hx, hy, hw, hh, 16);
         ctx.fill();
+        ctx.stroke();
+        ctx.restore();
 
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "700 17px 'JetBrains Mono', monospace";
-        ctx.textAlign = "center";
-        ctx.fillText(scene.labels[idx], bx + 29, 494);
+        ctx.fillStyle = isHot ? "#ffd100" : "#93c5fd";
+        ctx.font = "700 12px 'JetBrains Mono', monospace";
+        ctx.fillText(hl.label, hx + 16, hy + 30);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 28px 'JetBrains Mono', monospace";
+        ctx.fillText(hl.value, hx + 16, hy + 70);
       });
-      ctx.textAlign = "left";
 
-      // Caixa de legenda em 2 linhas confortáveis
-      ctx.fillStyle = "rgba(5, 17, 38, 0.88)";
+      // Coluna direita: Imagem REAL do slide referenciado pelo áudio
+      let activeSlide = scene.slides[0];
+      for (const s of scene.slides) {
+        if (localTime >= s.tStart) activeSlide = s;
+      }
+
+      const sx = 536;
+      const sy = 64;
+      const sw = 688;
+      const sh = 387; // 16:9 exato
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+      ctx.shadowBlur = 28;
+      ctx.fillStyle = "#ffffff";
       ctx.beginPath();
-      ctx.roundRect(64, 578, 1152, 104, 16);
+      ctx.roundRect(sx, sy, sw, sh, 16);
+      ctx.fill();
+      ctx.restore();
+
+      const imgObj = SLIDE_IMAGES[activeSlide.img];
+      if (imgObj && imgObj.complete && imgObj.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(sx, sy, sw, sh, 16);
+        ctx.clip();
+        ctx.globalAlpha = Math.min(1, 0.3 + 0.7 * ease);
+        ctx.drawImage(imgObj, sx, sy, sw, sh);
+
+        // Destaque pulsante diretamente sobre o número/área referenciada no slide real
+        if (activeSlide.focus) {
+          const fx = sx + activeSlide.focus.x * sw;
+          const fy = sy + activeSlide.focus.y * sh;
+          const fw = activeSlide.focus.w * sw;
+          const fh = activeSlide.focus.h * sh;
+
+          // Sombra suave fora do destaque? Melhor: anel brilhante + etiqueta flutuante
+          ctx.strokeStyle = "#e61e2a";
+          ctx.lineWidth = 3 + pulse * 2;
+          ctx.shadowColor = "rgba(255, 209, 0, 0.9)";
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.roundRect(fx - 4, fy - 4, fw + 8, fh + 8, 10);
+          ctx.stroke();
+
+          // Etiqueta de destaque
+          const tagW = Math.max(138, ctx.measureText(activeSlide.focus.tag).width + 26);
+          const tagX = Math.min(sx + sw - tagW - 10, Math.max(sx + 10, fx));
+          const tagY = Math.max(sy + 8, fy - 32);
+          ctx.shadowBlur = 8;
+          ctx.fillStyle = "#ffd100";
+          ctx.beginPath();
+          ctx.roundRect(tagX, tagY, tagW, 24, 999);
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "#071d41";
+          ctx.font = "800 12px 'JetBrains Mono', monospace";
+          ctx.fillText(activeSlide.focus.tag, tagX + 12, tagY + 16);
+        }
+        ctx.restore();
+      }
+
+      // Badge identificador do slide real abaixo da imagem
+      ctx.fillStyle = "rgba(255, 255, 255, 0.12)";
+      ctx.beginPath();
+      ctx.roundRect(sx, sy + sh + 14, sw, 42, 12);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffd100";
+      ctx.font = "700 14px 'JetBrains Mono', monospace";
+      ctx.fillText("SLIDE REAL EM EXIBIÇÃO:", sx + 18, sy + sh + 40);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 14px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(activeSlide.label.replace(/^SLIDE \d+ • /, ""), sx + 240, sy + sh + 40);
+
+      // Legenda inferior em 2 linhas confortáveis
+      ctx.fillStyle = "rgba(5, 17, 38, 0.90)";
+      ctx.beginPath();
+      ctx.roundRect(56, 574, 1168, 106, 16);
       ctx.fill();
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
-      drawWrappedCentered(scene.caption, 640, 620, 1080, 30);
+      drawWrapped(scene.caption, 640, 616, 1090, 30, 2);
       ctx.textAlign = "left";
 
       scrubberFill.style.width = `${(t / TOTAL_DURATION) * 100}%`;
@@ -455,7 +562,6 @@
       if (lastTimestamp !== null) {
         const dt = (ts - lastTimestamp) / 1000;
         const nextT = currentTime + dt;
-        // Só avança para a próxima cena depois que a narração atual terminar (sem cortes!)
         if (voiceEnabled && isSpeakingScene && nextT >= info.end - 0.12) {
           currentTime = info.end - 0.12;
         } else {
@@ -486,86 +592,94 @@
       }
     }
 
-    let accTime = 0;
-    chaptersEl.innerHTML = SCENES.map((s, i) => {
-      const start = accTime;
-      accTime += s.duration;
-      return `<button class="chap-btn" data-start="${start}" data-idx="${i}" type="button">${s.title}</button>`;
-    }).join("");
-
-    chaptersEl.querySelectorAll(".chap-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        stopSpeech();
-        currentTime = Number(b.dataset.start);
-        lastSpokenScene = -1;
-        drawFrame(currentTime);
-        if (isPlaying) {
-          lastSpokenScene = Number(b.dataset.idx);
-          speakScene(lastSpokenScene);
-        }
-      });
-    });
-
     btnPlay.addEventListener("click", togglePlay);
     document.getElementById("stageWrap").addEventListener("click", togglePlay);
+
     btnRestart.addEventListener("click", () => {
-      stopSpeech();
       currentTime = 0;
       lastSpokenScene = -1;
       drawFrame(0);
       if (!isPlaying) togglePlay();
     });
+
     btnVoice.addEventListener("click", () => {
       voiceEnabled = !voiceEnabled;
       btnVoice.classList.toggle("is-active", voiceEnabled);
       btnVoice.textContent = voiceEnabled ? "🔊 Narração: ON" : "🔇 Narração: OFF";
-      if (!voiceEnabled) stopSpeech();
+      if (!voiceEnabled) {
+        stopSpeech();
+      } else if (isPlaying) {
+        speakScene(getSceneAt(currentTime).index);
+      }
     });
+
     scrubber.addEventListener("click", (e) => {
-      stopSpeech();
       const rect = scrubber.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       currentTime = ratio * TOTAL_DURATION;
       lastSpokenScene = -1;
       drawFrame(currentTime);
+      if (isPlaying && voiceEnabled) speakScene(getSceneAt(currentTime).index);
+    });
+
+    let accChap = 0;
+    SCENES.forEach((s) => {
+      const startSec = accChap;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chap-btn";
+      b.textContent = s.title;
+      b.addEventListener("click", () => {
+        currentTime = startSec + 0.01;
+        lastSpokenScene = -1;
+        drawFrame(currentTime);
+        if (!isPlaying) togglePlay();
+        else if (voiceEnabled) speakScene(getSceneAt(currentTime).index);
+      });
+      chaptersEl.appendChild(b);
+      accChap += s.duration;
     });
 
     btnExport.addEventListener("click", () => {
       if (!canvas.captureStream || !window.MediaRecorder) {
-        alert("Seu navegador não suporta exportação direta de vídeo WebM.");
+        alert("Seu navegador não suporta exportação direta via MediaRecorder.");
         return;
       }
+      btnExport.textContent = "⏺ Gravando vídeo...";
+      btnExport.disabled = true;
       const stream = canvas.captureStream(30);
       const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
       const chunks = [];
-      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
       recorder.onstop = () => {
         const blob = new Blob(chunks, { type: "video/webm" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "tutorial-apresentacao-midr.webm";
+        a.download = "video-tutorial-apresentacao-midr.webm";
         a.click();
+        URL.revokeObjectURL(url);
         btnExport.textContent = "⬇ Baixar Vídeo (.webm)";
         btnExport.disabled = false;
       };
-      stopSpeech();
+
       currentTime = 0;
       lastSpokenScene = -1;
       isPlaying = true;
       btnPlay.textContent = "⏸ Pausar";
-      btnExport.textContent = "⏺ Gravando...";
-      btnExport.disabled = true;
       recorder.start();
       requestAnimationFrame(loop);
-      const checkDone = setInterval(() => {
-        if (!isPlaying && recorder.state === "recording") {
-          clearInterval(checkDone);
+
+      const checkEnd = setInterval(() => {
+        if (!isPlaying || currentTime >= TOTAL_DURATION) {
+          clearInterval(checkEnd);
           recorder.stop();
         }
-      }, 400);
+      }, 250);
     });
 
+    // Redesenha quando a imagem inicial terminar de carregar
+    SLIDE_IMAGES.s01.onload = () => drawFrame(currentTime);
     drawFrame(0);
   </script>
 </body>
