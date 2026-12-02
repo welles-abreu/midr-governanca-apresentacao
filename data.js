@@ -410,19 +410,18 @@ window.PRESENTATION_DATA = {
       type: "panel",
       chapter: "paineis",
       panelKind: "irrigacao",
+      panelUrl: "https://app.powerbi.com/view?r=eyJrIjoiMzBjMWNkODUtZmVlNi00OTliLTgzMDctMzY4NTFmOTkzZTM4IiwidCI6Ijk2MTFlY2UxLTM0MTQtNGMzNS1hM2YwLTdkMTAwNDI5MGNkNiJ9",
+      panelBadge: "SUBFUNÇÃO 607 • POWER BI MIDR",
       tag: "Transparência & Dados Abertos • Subfunção 607",
       title: "Painel Irrigação",
       subtitle: "Monitoramento interativo da Subfunção 607 (Irrigação) — Secretaria-Executiva / DIORF",
-      description: "O MIDR disponibiliza em seu portal oficial um painel interativo em Microsoft Power BI dedicado ao acompanhamento orçamentário e financeiro da Subfunção 607 (Irrigação), fortalecendo a transparência e a gestão baseada em evidências.",
+      description: "Painel interativo em Microsoft Power BI dedicado ao acompanhamento orçamentário e financeiro da Subfunção 607 (Irrigação), fortalecendo a transparência e a gestão baseada em evidências.",
       features: [
         "Execução orçamentária e financeira da Subfunção 607",
         "Relatórios dinâmicos sob supervisão da SE/DIORF",
         "Tradução acessível dos investimentos públicos para a sociedade"
       ],
-      links: [
-        { label: "Portal Oficial MIDR", url: "https://www.gov.br/mdr/pt-br" },
-        { label: "Portal da Transparência", url: "https://portaldatransparencia.gov.br/orcamento" }
-      ],
+      links: [],
       contextTitle: "Painel Subfunção 607 — Irrigação",
       contextBody: "Ferramenta pública de Business Intelligence gerida pela DIORF/MIDR para acompanhar dotações, empenhos e pagamentos em projetos de irrigação e segurança hídrica."
     },
@@ -433,19 +432,18 @@ window.PRESENTATION_DATA = {
       type: "panel",
       chapter: "paineis",
       panelKind: "ploas",
-      tag: "Planejamento Orçamentário • SIOP",
+      panelUrl: "https://app.powerbi.com/view?r=eyJrIjoiMTIxOTNhOTctNWNiYS00MDlhLTgxNTMtZWU3ZGEwMTgyNWY5IiwidCI6Ijk2MTFlY2UxLTM0MTQtNGMzNS1hM2YwLTdkMTAwNDI5MGNkNiJ9",
+      panelBadge: "MIDR - Série de dados PLOAs",
+      tag: "Planejamento Orçamentário • MIDR",
       title: "Painel PLOAs",
-      subtitle: "Acompanhamento dos Projetos de Lei Orçamentária Anual e cenário fiscal federal",
+      subtitle: "Acompanhamento dos Projetos de Lei Orçamentária Anual e série histórica do MIDR",
       description: "Visualização estratégica das propostas orçamentárias (PLOA), comparativos históricos entre exercícios, limites de despesas primárias e projeções de investimento para as ações do MIDR.",
       features: [
-        "Integração com o Sistema Integrado de Planejamento e Orçamento (SIOP)",
+        "Série histórica consolidada dos Projetos de Lei Orçamentária Anual",
         "Comparativo entre PLOA, LOA aprovada e Créditos Adicionais",
         "Monitoramento de despesas discricionárias (RP 2/3) e emendas (RP 6/7/8)"
       ],
-      links: [
-        { label: "Painel do Orçamento (SIOP)", url: "https://www.orcamentofederal.gov.br/" },
-        { label: "Portal da Transparência", url: "https://portaldatransparencia.gov.br/orcamento" }
-      ],
+      links: [],
       contextTitle: "Painel PLOAs — Ciclo Orçamentário",
       contextBody: "Consolida a leitura gerencial dos Projetos de Lei Orçamentária Anual (PLOA) para subsidiar decisões do Comitê de Governança do MIDR."
     },
