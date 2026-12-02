@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infográfico Metodológico — Apresentação MIDR / DIORF com IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gov-navy: #071d41;
+      --gov-blue: #1351b4;
+      --gov-teal: #0b557a;
+      --br-green: #00a859;
+      --br-yellow: #ffd100;
+      --br-red: #e61e2a;
+      --bg: #f3f6fb;
+      --paper: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(7, 29, 65, 0.09);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Faixa superior Brasil */
+    .brasil-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--br-green), var(--br-yellow), var(--gov-blue), var(--br-red));
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .container {
+      width: min(1140px, 92vw);
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #071d41 0%, #0f3a84 65%, #0b557a 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 44px 48px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(7, 29, 65, 0.22);
+      margin-bottom: 32px;
+      animation: fadeUp 0.7s var(--ease) both;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 209, 0, 0.22), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-pill--primary {
+      background: var(--br-yellow);
+      color: var(--gov-navy);
+    }
+
+    .btn-pill--ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-pill:hover { transform: translateY(-2px); }
+
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+      line-height: 1.12;
+      margin-bottom: 12px;
+      max-width: 820px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 1.03rem;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+
+    .stat-box__num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--br-yellow);
+    }
+
+    .stat-box__lbl {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+    }
+
+    /* Seções */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 40px 0 18px;
+    }
+
+    .section-head h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gov-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .section-head span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gov-blue);
+      text-transform: uppercase;
+    }
+
+    /* Pipeline Processual */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gov-blue);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 10px 28px rgba(7, 29, 65, 0.05);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s;
+    }
+
+    .step-card:nth-child(2) { border-top-color: var(--br-green); }
+    .step-card:nth-child(3) { border-top-color: var(--br-yellow); }
+    .step-card:nth-child(4) { border-top-color: var(--gov-teal); }
+    .step-card:nth-child(5) { border-top-color: var(--br-red); }
+    .step-card:nth-child(6) { border-top-color: var(--gov-navy); }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(7, 29, 65, 0.1);
+    }
+
+    .step-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gov-blue);
+      background: rgba(19, 81, 180, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gov-navy);
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .step-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* Matriz de Uso da IA */
+    .ia-matrix {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      box-shadow: 0 10px 28px rgba(7, 29, 65, 0.05);
+    }
+
+    .ia-col h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gov-blue);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ia-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .ia-col li::before {
+      content: "→ ";
+      color: var(--br-green);
+      font-weight: 800;
+    }
+
+    /* Playbook de Replicação + Prompt Modelo */
+    .playbook {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 22px;
+    }
+
+    .checklist-card, .prompt-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: 0 10px 28px rgba(7, 29, 65, 0.05);
+    }
+
+    .check-item {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .check-item:last-child { border-bottom: none; }
+
+    .check-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gov-navy);
+      color: #fff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-item strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--gov-navy);
+    }
+
+    .check-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .prompt-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gov-navy);
+    }
+
+    .copy-btn {
+      border: none;
+      background: var(--gov-blue);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .copy-btn:hover { background: var(--gov-navy); transform: scale(1.03); }
+
+    .prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      padding: 18px;
+      border-radius: 14px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a { color: var(--gov-blue); font-weight: 700; text-decoration: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 860px) {
+      .playbook { grid-template-columns: 1fr; }
+      .hero { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="brasil-bar"></div>
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">Infográfico Processual • Caso Real MIDR / DIORF</span>
+        <div class="hero-actions">
+          <a class="btn-pill btn-pill--primary" href="./">Abrir Apresentação</a>
+          <a class="btn-pill btn-pill--ghost" href="https://github.com/welles-abreu/midr-governanca-apresentacao" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+        </div>
+      </div>
+      <h1>Do PDF Estático à Apresentação Executiva Interativa com IA</h1>
+      <p>Visão esquemática de como um conjunto de 17 slides estáticos da Diretoria de Orçamento e Finanças (DIORF/MIDR) foi transformado em uma aplicação web interativa com gráficos 3D, dados institucionais reais e publicação pública no GitHub Pages.</p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-box__num">17</div>
+          <div class="stat-box__lbl">Slides reestruturados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__num">12</div>
+          <div class="stat-box__lbl">Gráficos 3D SVG interativos</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__num">2 BI</div>
+          <div class="stat-box__lbl">Painéis Power BI integrados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__num">0 deps</div>
+          <div class="stat-box__lbl">HTML/CSS/JS puro no GitHub Pages</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1: PIPELINE PROCESSUAL -->
+    <div class="section-head">
+      <h2>1. Fluxo Processual de Elaboração</h2>
+      <span>6 Etapas Executadas</span>
+    </div>
+
+    <div class="pipeline-grid">
+      <article class="step-card">
+        <span class="step-num">ETAPA 01</span>
+        <h3>Leitura Multimodal do PDF</h3>
+        <p>A IA analisou visualmente cada uma das 17 páginas do PDF original, identificando títulos, datas de corte (6 de novembro de 2026), séries e valores aproximados nas grades dos gráficos.</p>
+        <span class="step-tag">Entrada: PDF 17 páginas</span>
+      </article>
+
+      <article class="step-card">
+        <span class="step-num">ETAPA 02</span>
+        <h3>Curadoria e Dados Reais</h3>
+        <p>Pesquisa em fontes oficiais para enriquecer o contexto das ações 2000, 22BO (Sedec/S2iD/CPDC), 00SX (PNDR/Transferegov), 1211 (Calha Norte transferido ao MIDR em jan/2025) e RPs 2–9.</p>
+        <span class="step-tag">Grounding: Gov.br / DIORF</span>
+      </article>
+
+      <article class="step-card">
+        <span class="step-num">ETAPA 03</span>
+        <h3>Design System Institucional</h3>
+        <p>Criação da identidade visual baseada no Modernismo Brasileiro e na marca oficial do Governo do Brasil, separando dados (<code>data.js</code>), estilo (<code>styles.css</code>) e lógica (<code>app.js</code>).</p>
+        <span class="step-tag">Arquitetura modular</span>
+      </article>
+
+      <article class="step-card">
+        <span class="step-num">ETAPA 04</span>
+        <h3>Gráficos 3D &amp; Interatividade</h3>
+        <p>Construção de barras isométricas em SVG com animação escalonada, tooltips dinâmicos (% empenhado), filtros de legenda, setas laterais discretas e links diretos para os painéis Power BI.</p>
+        <span class="step-tag">SVG vetorial + Animações</span>
+      </article>
+
+      <article class="step-card">
+        <span class="step-num">ETAPA 05</span>
+        <h3>Validação em Navegador Real</h3>
+        <p>Testes visuais e funcionais em servidor local: inspeção de console (zero erros), checagem de tooltips, drawer de contexto e ajustes de quebra de linha em telas médias.</p>
+        <span class="step-tag">QA automatizado</span>
+      </article>
+
+      <article class="step-card">
+        <span class="step-num">ETAPA 06</span>
+        <h3>Publicação GitHub &amp; Teams</h3>
+        <p>Criação do repositório público, adição de <code>.nojekyll</code> e <code>agentes.md</code>, ativação do GitHub Pages com HTTPS e guia de incorporação direta como aba <em>Site</em> no Microsoft Teams.</p>
+        <span class="step-tag">Deploy contínuo</span>
+      </article>
+    </div>
+
+    <!-- SEÇÃO 2: COMO A IA FOI USADA -->
+    <div class="section-head">
+      <h2>2. Como a Inteligência Artificial Atuou no Processo</h2>
+      <span>Papel da IA + Decisão Humana</span>
+    </div>
+
+    <div class="ia-matrix">
+      <div class="ia-col">
+        <h4>Visão &amp; Extração</h4>
+        <ul>
+          <li>Leitura de gráficos sem rótulos numéricos impressos</li>
+          <li>Conferência cruzada entre totais e subgrupos (ex.: RP 2 + RPs 6,7,8 = Todos RPs)</li>
+          <li>Preservação integral dos recortes originais</li>
+        </ul>
+      </div>
+      <div class="ia-col">
+        <h4>Pesquisa Verificada</h4>
+        <ul>
+          <li>Contextualização real das ações orçamentárias do MIDR</li>
+          <li>Explicação técnica dos identificadores de Resultado Primário (RP)</li>
+          <li>Zero invenção de números ou estatísticas externas</li>
+        </ul>
+      </div>
+      <div class="ia-col">
+        <h4>Engenharia &amp; Design</h4>
+        <ul>
+          <li>Geração de SVGs responsivos sem bibliotecas pesadas</li>
+          <li>Ajustes cirúrgicos por rodada de feedback (setas, destaques, Power BI, nova logo)</li>
+          <li>Documentação em <code>agentes.md</code> para manutenção futura</li>
+        </ul>
+      </div>
+      <div class="ia-col">
+        <h4>Operação &amp; Entrega</h4>
+        <ul>
+          <li>Verificação real em navegador via subagente de QA</li>
+          <li>Publicação direta via GitHub CLI e API REST</li>
+          <li>Pronto para compartilhamento imediato no Teams</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 3: COMO REPLICAR -->
+    <div class="section-head">
+      <h2>3. Como Replicar Essa Experiência em Novas Apresentações</h2>
+      <span>Playbook Reutilizável</span>
+    </div>
+
+    <div class="playbook">
+      <div class="checklist-card">
+        <div class="check-item">
+          <div class="check-badge">1</div>
+          <div>
+            <strong>Anexe o material-base (PDF, PPTX ou planilha)</strong>
+            <span>Quanto mais nítidos os gráficos ou tabelas originais, maior a precisão na extração.</span>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-badge">2</div>
+          <div>
+            <strong>Defina identidade, público e restrições de conteúdo</strong>
+            <span>Informe logo oficial, cores institucionais e quais links/portais devem ou não aparecer.</span>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-badge">3</div>
+          <div>
+            <strong>Peça validação em navegador real antes de publicar</strong>
+            <span>Garante que tooltips, responsividade e atalhos funcionem sem sobreposição visual.</span>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-badge">4</div>
+          <div>
+            <strong>Itere em blocos curtos e objetivos</strong>
+            <span>Ajustes pontuais (setas, títulos de destaque, troca de logo) são aplicados em segundos.</span>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-badge">5</div>
+          <div>
+            <strong>Publique no GitHub Pages e fixe no Teams</strong>
+            <span>Use a guia <em>Site</em> no canal do Teams para acesso interativo em 1 clique pela equipe.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <h3>Prompt Modelo para Replicar</h3>
+          <button class="copy-btn" id="copyPromptBtn" type="button">Copiar Prompt</button>
+        </div>
+        <pre class="prompt-box" id="promptText">Transforme o PDF em anexo em uma apresentação web interativa em HTML/CSS/JS puro (pronta para GitHub Pages).
+
+Requisitos:
+1. Extraia fielmente todos os slides, séries e gráficos (em SVG animado com tooltip ao passar o mouse e filtro na legenda).
+2. Busque apenas informações reais e verificadas sobre o órgão/tema para enriquecer o painel de contexto de cada slide.
+3. Use design executivo de alto nível com a identidade visual institucional (logo oficial em anexo), setas laterais discretas de navegação, visão geral (tecla O) e tela cheia (tecla F).
+4. Verifique a renderização no navegador, corrija eventuais quebras de layout, crie um arquivo agentes.md e publique em um repositório público no meu GitHub com GitHub Pages ativo.</pre>
+      </div>
+    </div>
+
+    <footer>
+      Elaborado para o <strong>Comitê de Governança — MIDR / DIORF</strong> •
+      <a href="./">Acessar Apresentação</a> •
+      <a href="https://github.com/welles-abreu/midr-governanca-apresentacao/blob/main/agentes.md" target="_blank" rel="noopener noreferrer">Ver agentes.md</a>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("copyPromptBtn").addEventListener("click", () => {
+      const txt = document.getElementById("promptText").textContent;
+      navigator.clipboard?.writeText(txt).then(() => {
+        const btn = document.getElementById("copyPromptBtn");
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = "Copiar Prompt"; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
