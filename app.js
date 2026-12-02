@@ -240,11 +240,13 @@
     `;
   }
 
-  // Ilustração animada para Painel Irrigação e Painel PLOAs
-  function renderPanelArt(kind) {
-    if (kind === "irrigacao") {
+  // Ilustração animada e clicável para Painel Irrigação e Painel PLOAs
+  function renderPanelArt(slide) {
+    const url = slide.panelUrl || "#";
+    const badge = slide.panelBadge || "";
+    if (slide.panelKind === "irrigacao") {
       return `
-        <div class="panel-art-card">
+        <a class="panel-art-card panel-art-link" href="${url}" target="_blank" rel="noopener noreferrer" title="Abrir Painel Irrigação no Power BI">
           <svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="130" cy="130" r="106" stroke="#1351B4" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="6 6"/>
             <circle cx="130" cy="130" r="76" fill="#ffffff" stroke="#00A859" stroke-opacity="0.25" stroke-width="2"/>
@@ -263,14 +265,16 @@
             <path d="M75 190 Q102 180 130 190 T185 190" stroke="#00A859" stroke-width="3.5" stroke-linecap="round" fill="none"/>
             <path d="M90 205 Q110 198 130 205 T170 205" stroke="#1351B4" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.6"/>
           </svg>
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:#0B557A; background:#fff; padding:6px 14px; border-radius:999px; box-shadow:0 4px 14px rgba(7,29,65,0.08);">
-            SUBFUNÇÃO 607 • POWER BI MIDR
+          <div class="panel-art-badge" style="color:#0B557A;">
+            <span>${badge}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </div>
-        </div>
+          <span class="panel-art-hint">Clique para abrir o painel Power BI</span>
+        </a>
       `;
     }
     return `
-      <div class="panel-art-card" style="background:linear-gradient(145deg, #eef4ff 0%, #f8fafc 100%);">
+      <a class="panel-art-card panel-art-link" href="${url}" target="_blank" rel="noopener noreferrer" title="Abrir Painel PLOAs no Power BI" style="background:linear-gradient(145deg, #eef4ff 0%, #f8fafc 100%);">
         <svg width="270" height="250" viewBox="0 0 270 250" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="28" y="34" width="214" height="168" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
           <line x1="56" y1="168" x2="220" y2="168" stroke="#071D41" stroke-width="3" stroke-linecap="round"/>
@@ -282,10 +286,12 @@
           <circle cx="152" cy="136" r="6" fill="#EA580C"/>
           <circle cx="208" cy="82" r="7" fill="#FFD100" stroke="#071D41" stroke-width="2.5"/>
         </svg>
-        <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:#1351B4; background:#fff; padding:6px 14px; border-radius:999px; box-shadow:0 4px 14px rgba(7,29,65,0.08);">
-          SIOP • ORÇAMENTO FEDERAL (PLOA)
+        <div class="panel-art-badge" style="color:#1351B4;">
+          <span>${badge}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </div>
-      </div>
+        <span class="panel-art-hint">Clique para abrir o painel Power BI</span>
+      </a>
     `;
   }
 
@@ -366,12 +372,14 @@
       `;
     } else if (slide.type === "panel") {
       const featuresHTML = slide.features.map((f) => `<li>${f}</li>`).join("");
-      const linksHTML = slide.links.map((lk, idx) => `
-        <a class="panel-link-btn ${idx > 0 ? "panel-link-btn--outline" : ""}" href="${lk.url}" target="_blank" rel="noopener noreferrer">
-          <span>${lk.label}</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
-      `).join("");
+      const linksHTML = (slide.links && slide.links.length > 0)
+        ? `<div class="panel-links">${slide.links.map((lk, idx) => `
+          <a class="panel-link-btn ${idx > 0 ? "panel-link-btn--outline" : ""}" href="${lk.url}" target="_blank" rel="noopener noreferrer">
+            <span>${lk.label}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        `).join("")}</div>`
+        : "";
 
       html = `
         <section class="slide-card">
@@ -383,9 +391,9 @@
               <p class="panel-subtitle">${slide.subtitle}</p>
               <p class="panel-desc">${slide.description}</p>
               <ul class="panel-features">${featuresHTML}</ul>
-              <div class="panel-links">${linksHTML}</div>
+              ${linksHTML}
             </div>
-            ${renderPanelArt(slide.panelKind)}
+            ${renderPanelArt(slide)}
           </div>
         </section>
       `;
