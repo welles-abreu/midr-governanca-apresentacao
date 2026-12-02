@@ -31,10 +31,10 @@
     return val.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
   }
 
-  // Marca Oficial: MIDR + Governo Federal Brasil União e Reconstrução (SVG vetorial nítido)
+  // Marca Oficial: MIDR + Governo do Brasil (Do lado do povo brasileiro)
   function renderBrandLockup() {
     return `
-      <div class="brand-lockup" aria-label="Ministério da Integração e do Desenvolvimento Regional - Governo Federal Brasil União e Reconstrução">
+      <div class="brand-lockup" aria-label="Ministério da Integração e do Desenvolvimento Regional - Governo do Brasil">
         <div style="text-align:right; line-height:1.18; font-weight:800; font-size:11.5px; letter-spacing:0.06em; color:#0f172a;">
           <div>MINISTÉRIO DA</div>
           <div>INTEGRAÇÃO E DO</div>
@@ -42,31 +42,7 @@
           <div>REGIONAL</div>
         </div>
         <div style="width:1px; height:52px; background:rgba(15,23,42,0.14);"></div>
-        <svg width="176" height="62" viewBox="0 0 220 78" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="110" y="13" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10.5" letter-spacing="1.6" fill="#0f172a">GOVERNO FEDERAL</text>
-          <!-- B -->
-          <rect x="14" y="20" width="16" height="38" fill="#00A859"/>
-          <path d="M30 20 H38 C45 20 48 24 48 29 C48 34 45 38 38 38 H30 V20Z" fill="#0038A8"/>
-          <path d="M30 38 H40 C47 38 50 43 50 48 C50 54 46 58 39 58 H30 V38Z" fill="#E61E2A"/>
-          <!-- R -->
-          <rect x="54" y="20" width="13" height="38" fill="#FFD100"/>
-          <path d="M67 20 H77 C84 20 87 25 87 31 C87 37 83 41 76 41 H67 V20Z" fill="#00A859"/>
-          <polygon points="67,41 79,41 90,58 76,58" fill="#0038A8"/>
-          <!-- A -->
-          <polygon points="105,20 123,58 92,58" fill="#00A859"/>
-          <path d="M97 44 A11 11 0 0 1 117 44 L117 58 L97 58 Z" fill="#0038A8"/>
-          <!-- S -->
-          <path d="M126 29 C126 23 132 19 140 19 C147 19 153 22 154 28 L142 30 C141 27 138 26 136 27 C134 28 134 30 137 32 L146 36 C153 39 156 43 156 49 C156 55 149 59 140 59 C131 59 125 55 124 48 L136 46 C137 50 140 51 143 50 C145 49 145 47 142 45 L133 41 C128 38 126 34 126 29Z" fill="#FFD100"/>
-          <rect x="126" y="20" width="14" height="14" rx="7" fill="#00A859" opacity="0.88"/>
-          <!-- I -->
-          <rect x="160" y="20" width="14" height="38" fill="#FFD100"/>
-          <rect x="160" y="20" width="14" height="12" fill="#00A859"/>
-          <!-- L -->
-          <rect x="178" y="20" width="14" height="38" fill="#FFD100"/>
-          <rect x="178" y="45" width="28" height="13" fill="#0038A8"/>
-          <rect x="178" y="45" width="14" height="13" fill="#0f172a" opacity="0.85"/>
-          <text x="110" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9" letter-spacing="1.2" fill="#334155">UNIÃO E RECONSTRUÇÃO</text>
-        </svg>
+        <img src="logo-governo-brasil.png" alt="Governo do Brasil — Do lado do povo brasileiro" class="gov-logo-img" />
       </div>
     `;
   }
@@ -364,7 +340,10 @@
                 <h2 class="chart-title">${slide.title}</h2>
                 <p class="chart-subtitle">${slide.subtitle}</p>
               </div>
-              <div class="chart-insights">${insightsHTML}</div>
+              <div class="chart-insights-wrap">
+                <div class="chart-insights-title">ALGUNS NÚMEROS QUE MERECEM DESTAQUE:</div>
+                <div class="chart-insights">${insightsHTML}</div>
+              </div>
             </div>
             ${render3DBarChart(slide)}
           </div>
