@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vídeo Tutorial 2 — Explicação do Infográfico Processual com IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #071d41;
+      --blue: #1351b4;
+      --green: #00a859;
+      --yellow: #ffd100;
+      --red: #e61e2a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #061826;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .topbar {
+      width: min(1060px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .topbar-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-badge {
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .topbar-links { display: flex; gap: 16px; }
+    .back-link {
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .player-shell {
+      width: min(1060px, 100%);
+      background: #0b2239;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #071d41;
+      cursor: pointer;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .controls {
+      padding: 14px 20px 18px;
+      background: rgba(7, 29, 65, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .scrubber {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .scrubber-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--yellow));
+      transition: width 0.08s linear;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn--primary { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+    .btn.is-active { background: var(--green); border-color: var(--green); }
+    .time-code { font-family: "JetBrains Mono", monospace; font-size: 12px; color: #cbd5e1; }
+    .chapters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chap-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .chap-btn.is-current { background: var(--green); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-title">
+      <span class="topbar-badge">Vídeo Tutorial 2</span>
+      <span>Explicação do Infográfico — Método e Replicação com IA</span>
+    </div>
+    <div class="topbar-links">
+      <a class="back-link" href="infografico.html">Ver Infográfico</a>
+      <a class="back-link" href="./">← Voltar à Apresentação</a>
+    </div>
+  </div>
+
+  <div class="player-shell">
+    <div class="canvas-stage" id="stageWrap">
+      <canvas id="videoCanvas" width="1280" height="720"></canvas>
+    </div>
+
+    <div class="controls">
+      <div class="scrubber" id="scrubber"><div class="scrubber-fill" id="scrubberFill"></div></div>
+      <div class="controls-row">
+        <div class="ctrl-group">
+          <button class="btn btn--primary" id="btnPlay" type="button">▶ Reproduzir</button>
+          <button class="btn" id="btnRestart" type="button">↺ Reiniciar</button>
+          <button class="btn is-active" id="btnVoice" type="button">🔊 Narração: ON</button>
+          <span class="time-code" id="timeCode">00:00 / 00:40</span>
+        </div>
+        <div class="ctrl-group">
+          <button class="btn" id="btnExport" type="button">⬇ Baixar Vídeo (.webm)</button>
+        </div>
+      </div>
+      <div class="chapters" id="chapters"></div>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        title: "1. Visão Geral do Método",
+        duration: 8,
+        kicker: "CENA 01 • METODOLOGIA COM IA",
+        heading: "Do PDF Estático à Web Interativa",
+        body: "O infográfico documenta como 17 slides estáticos viraram uma apresentação viva em HTML, CSS e JavaScript puro, sem dependências pesadas.",
+        nodes: ["PDF Base", "Leitura IA", "Web App", "GitHub"],
+        activeStep: 1,
+        caption: "Este tutorial explica o infográfico metodológico: como transformar apresentações estáticas em experiências web interativas com IA."
+      },
+      {
+        title: "2. Leitura & Dados Reais",
+        duration: 8,
+        kicker: "CENA 02 • ETAPAS 1 E 2 DO FLUXO",
+        heading: "Extração Visual + Curadoria Oficial",
+        body: "A IA leu os gráficos de barras contra as grades dos eixos Y e pesquisou informações reais das ações 2000, 22BO, 00SX, 1211 e RPs.",
+        nodes: ["Visão PDF", "Checagem", "Gov.br", "Contexto"],
+        activeStep: 2,
+        caption: "Nas etapas 1 e 2, combinamos leitura visual dos gráficos com pesquisa em fontes oficiais para garantir fidelidade técnica."
+      },
+      {
+        title: "3. Design & Interatividade",
+        duration: 8,
+        kicker: "CENA 03 • ETAPAS 3 E 4 DO FLUXO",
+        heading: "Gráficos 3D SVG & Painéis Power BI",
+        body: "Construímos barras 3D isométricas animadas, tooltips com cálculo de percentual empenhado, setas discretas e links diretos para o Power BI.",
+        nodes: ["Design", "3D SVG", "Tooltips", "Power BI"],
+        activeStep: 3,
+        caption: "Nas etapas 3 e 4, aplicamos a identidade do Governo do Brasil e gráficos 3D interativos com acesso direto aos painéis Power BI."
+      },
+      {
+        title: "4. QA & Publicação Contínua",
+        duration: 8,
+        kicker: "CENA 04 • ETAPAS 5 E 6 DO FLUXO",
+        heading: "Validação Real, GitHub Pages e Teams",
+        body: "Após testar em navegador real sem erros, publicamos no GitHub Pages com .nojekyll e agentes.md, pronto para fixar como guia Site no Teams.",
+        nodes: ["Browser QA", ".nojekyll", "Pages", "Teams"],
+        activeStep: 4,
+        caption: "Nas etapas 5 e 6, validamos no navegador, criamos o guia agentes.md e publicamos no GitHub Pages para uso no Microsoft Teams."
+      },
+      {
+        title: "5. Como Replicar",
+        duration: 8,
+        kicker: "CENA 05 • PLAYBOOK REUTILIZÁVEL",
+        heading: "Replique em 5 Passos com o Prompt Modelo",
+        body: "No final do infográfico, copie o Prompt Modelo pronto, anexe seu próximo PDF ou PPTX e repita o fluxo com identidade oficial e QA.",
+        nodes: ["Anexar PDF", "Diretrizes", "Validar", "Publicar"],
+        activeStep: 4,
+        caption: "Para replicar em outras apresentações, basta copiar o Prompt Modelo no infográfico e anexar o novo material-base."
+      }
+    ];
+
+    const TOTAL_DURATION = SCENES.reduce((acc, s) => acc + s.duration, 0);
+    const canvas = document.getElementById("videoCanvas");
+    const ctx = canvas.getContext("2d");
+    const scrubber = document.getElementById("scrubber");
+    const scrubberFill = document.getElementById("scrubberFill");
+    const timeCode = document.getElementById("timeCode");
+    const btnPlay = document.getElementById("btnPlay");
+    const btnRestart = document.getElementById("btnRestart");
+    const btnVoice = document.getElementById("btnVoice");
+    const btnExport = document.getElementById("btnExport");
+    const chaptersEl = document.getElementById("chapters");
+
+    let currentTime = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let lastTimestamp = null;
+    let lastSpokenScene = -1;
+
+    function fmt(sec) {
+      const s = Math.floor(sec);
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function getSceneAt(t) {
+      let acc = 0;
+      for (let i = 0; i < SCENES.length; i++) {
+        if (t < acc + SCENES[i].duration || i === SCENES.length - 1) {
+          return { index: i, localTime: t - acc, scene: SCENES[i] };
+        }
+        acc += SCENES[i].duration;
+      }
+    }
+
+    function speakScene(index) {
+      if (!voiceEnabled || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(SCENES[index].caption);
+      utter.lang = "pt-BR";
+      utter.rate = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function drawFrame(t) {
+      const { index, localTime, scene } = getSceneAt(t);
+      const progress = Math.min(1, localTime / 1.0);
+      const ease = 1 - Math.pow(1 - progress, 3);
+
+      const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+      grad.addColorStop(0, "#061826");
+      grad.addColorStop(1, "#0b3b59");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1280, 720);
+
+      // Barra superior colorida
+      const barColors = ["#1351b4", "#00a859", "#ffd100", "#e61e2a"];
+      barColors.forEach((c, i) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(i * 320, 0, 320, 8);
+      });
+
+      ctx.fillStyle = "#00e075";
+      ctx.font = "700 18px 'JetBrains Mono', monospace";
+      ctx.fillText(scene.kicker, 72, 95);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 48px 'Fraunces', Georgia, serif";
+      ctx.fillText(scene.heading, 72, 160);
+
+      // Texto
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.font = "500 24px 'Plus Jakarta Sans', sans-serif";
+      const words = scene.body.split(" ");
+      let line = "";
+      let y = 224;
+      for (const w of words) {
+        const test = line + w + " ";
+        if (ctx.measureText(test).width > 1100) {
+          ctx.fillText(line, 72, y);
+          line = w + " ";
+          y += 35;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line, 72, y);
+
+      // Diagrama de fluxo animado (4 nós horizontais)
+      const startX = 110;
+      const boxW = 220;
+      const gap = 65;
+      const boxY = 385;
+
+      scene.nodes.forEach((label, idx) => {
+        const bx = startX + idx * (boxW + gap);
+        const nodeProgress = Math.max(0, Math.min(1, (ease * 4 - idx * 0.45)));
+
+        // Conector
+        if (idx < scene.nodes.length - 1) {
+          ctx.strokeStyle = "rgba(255, 209, 0, 0.7)";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(bx + boxW + 8, boxY + 52);
+          ctx.lineTo(bx + boxW + 8 + (gap - 16) * nodeProgress, boxY + 52);
+          ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.globalAlpha = 0.25 + 0.75 * nodeProgress;
+        const isHighlighted = idx < scene.activeStep;
+        ctx.fillStyle = isHighlighted ? "#1351b4" : "rgba(255,255,255,0.1)";
+        ctx.strokeStyle = isHighlighted ? "#ffd100" : "rgba(255,255,255,0.28)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(bx, boxY, boxW, 104, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffd100";
+        ctx.font = "700 14px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(`PASSO 0${idx + 1}`, bx + boxW / 2, boxY + 38);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 22px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(label, bx + boxW / 2, boxY + 72);
+        ctx.restore();
+      });
+      ctx.textAlign = "left";
+
+      // Legendas (Subtitles)
+      ctx.fillStyle = "rgba(5, 17, 38, 0.88)";
+      ctx.beginPath();
+      ctx.roundRect(64, 595, 1152, 82, 16);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(scene.caption, 640, 644, 1080);
+      ctx.textAlign = "left";
+
+      scrubberFill.style.width = `${(t / TOTAL_DURATION) * 100}%`;
+      timeCode.textContent = `${fmt(t)} / ${fmt(TOTAL_DURATION)}`;
+      document.querySelectorAll(".chap-btn").forEach((b, i) => {
+        b.classList.toggle("is-current", i === index);
+      });
+    }
+
+    function loop(ts) {
+      if (!isPlaying) { lastTimestamp = null; return; }
+      if (lastTimestamp !== null) {
+        const dt = (ts - lastTimestamp) / 1000;
+        currentTime += dt;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = TOTAL_DURATION;
+          isPlaying = false;
+          btnPlay.textContent = "▶ Reproduzir";
+          window.speechSynthesis?.cancel();
+        }
+      }
+      lastTimestamp = ts;
+      const { index } = getSceneAt(currentTime);
+      if (index !== lastSpokenScene && isPlaying) {
+        lastSpokenScene = index;
+        speakScene(index);
+      }
+      drawFrame(currentTime);
+      if (isPlaying) requestAnimationFrame(loop);
+    }
+
+    function togglePlay() {
+      if (currentTime >= TOTAL_DURATION) currentTime = 0;
+      isPlaying = !isPlaying;
+      btnPlay.textContent = isPlaying ? "⏸ Pausar" : "▶ Reproduzir";
+      if (isPlaying) {
+        lastSpokenScene = -1;
+        requestAnimationFrame(loop);
+      } else {
+        window.speechSynthesis?.cancel();
+      }
+    }
+
+    let accTime = 0;
+    chaptersEl.innerHTML = SCENES.map((s, i) => {
+      const start = accTime;
+      accTime += s.duration;
+      return `<button class="chap-btn" data-start="${start}" data-idx="${i}" type="button">${s.title}</button>`;
+    }).join("");
+
+    chaptersEl.querySelectorAll(".chap-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        currentTime = Number(b.dataset.start);
+        lastSpokenScene = -1;
+        drawFrame(currentTime);
+        if (isPlaying) speakScene(Number(b.dataset.idx));
+      });
+    });
+
+    btnPlay.addEventListener("click", togglePlay);
+    document.getElementById("stageWrap").addEventListener("click", togglePlay);
+    btnRestart.addEventListener("click", () => {
+      currentTime = 0;
+      lastSpokenScene = -1;
+      drawFrame(0);
+      if (!isPlaying) togglePlay();
+    });
+    btnVoice.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      btnVoice.classList.toggle("is-active", voiceEnabled);
+      btnVoice.textContent = voiceEnabled ? "🔊 Narração: ON" : "🔇 Narração: OFF";
+      if (!voiceEnabled) window.speechSynthesis?.cancel();
+    });
+    scrubber.addEventListener("click", (e) => {
+      const rect = scrubber.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      currentTime = ratio * TOTAL_DURATION;
+      lastSpokenScene = -1;
+      drawFrame(currentTime);
+    });
+
+    btnExport.addEventListener("click", () => {
+      if (!canvas.captureStream || !window.MediaRecorder) {
+        alert("Seu navegador não suporta exportação direta de vídeo WebM.");
+        return;
+      }
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "tutorial-infografico-midr.webm";
+        a.click();
+        btnExport.textContent = "⬇ Baixar Vídeo (.webm)";
+        btnExport.disabled = false;
+      };
+      currentTime = 0;
+      isPlaying = true;
+      btnPlay.textContent = "⏸ Pausar";
+      btnExport.textContent = "⏺ Gravando...";
+      btnExport.disabled = true;
+      recorder.start();
+      requestAnimationFrame(loop);
+      setTimeout(() => {
+        if (recorder.state === "recording") recorder.stop();
+      }, TOTAL_DURATION * 1000 + 300);
+    });
+
+    drawFrame(0);
+  </script>
+</body>
+</html>
