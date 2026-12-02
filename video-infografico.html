@@ -173,6 +173,22 @@
   </div>
 
   <script>
+    const SLIDE_IMAGES = {};
+    const IMG_PATHS = {
+      info: "assets/slides/infografico.png",
+      s01:  "assets/slides/slide-01.png",
+      s05:  "assets/slides/slide-05.png",
+      s09:  "assets/slides/slide-09.png",
+      s12:  "assets/slides/slide-12.png",
+      s15:  "assets/slides/slide-15.png",
+      s16:  "assets/slides/slide-16.png"
+    };
+    Object.entries(IMG_PATHS).forEach(([k, src]) => {
+      const img = new Image();
+      img.src = src;
+      SLIDE_IMAGES[k] = img;
+    });
+
     const SCENES = [
       {
         title: "1. Visão Geral do Método",
@@ -182,7 +198,15 @@
         body: "O infográfico documenta como 17 slides estáticos viraram uma apresentação viva em HTML, CSS e JavaScript puro, sem dependências pesadas.",
         nodes: ["PDF Base", "Leitura IA", "Web App", "GitHub"],
         activeStep: 1,
-        caption: "Este tutorial explica o infográfico metodológico: como transformar uma apresentação estática em PDF em uma aplicação web interativa com apoio de Inteligência Artificial."
+        slides: [
+          { img: "info", label: "INFOGRÁFICO • VISÃO GERAL (17 SLIDES • 12 GRÁFICOS)", tStart: 0, focus: { x: 0.08, y: 0.60, w: 0.40, h: 0.16, tag: "17 SLIDES • 12 GRÁFICOS" } },
+          { img: "s01",  label: "RESULTADO • SLIDE 01 (CAPA OFICIAL)", tStart: 7.0, focus: { x: 0.20, y: 0.14, w: 0.13, h: 0.11, tag: "NOVO DESIGN WEB" } }
+        ],
+        highlights: [
+          { label: "SLIDES", value: "17", tStart: 2.0, tEnd: 8.5 },
+          { label: "GRÁFICOS 3D", value: "12 SVG", tStart: 7.5, tEnd: 15 }
+        ],
+        caption: "Este tutorial explica o infográfico metodológico: como transformar 17 slides estáticos em PDF em uma aplicação web interativa com 12 gráficos 3D usando Inteligência Artificial."
       },
       {
         title: "2. Leitura & Dados Reais",
@@ -192,6 +216,14 @@
         body: "A IA leu os gráficos de barras contra as grades dos eixos Y e pesquisou informações reais das ações 2000, 22BO, 00SX, 1211 e RPs.",
         nodes: ["Visão PDF", "Checagem", "Gov.br", "Contexto"],
         activeStep: 2,
+        slides: [
+          { img: "s05", label: "SLIDE 05 • EXTRAÇÃO AÇÃO 22BO (R$ 3,05 bi)", tStart: 0, focus: { x: 0.59, y: 0.14, w: 0.13, h: 0.10, tag: "R$ 3,05 bi (2024)" } },
+          { img: "s09", label: "SLIDE 09 • CONTEXTO CALHA NORTE (+74,8%)", tStart: 7.5, focus: { x: 0.72, y: 0.14, w: 0.11, h: 0.10, tag: "+74,8% EM 2026" } }
+        ],
+        highlights: [
+          { label: "ETAPAS", value: "01 e 02", tStart: 1.0, tEnd: 7.5 },
+          { label: "DADOS REAIS", value: "R$ 3,05 bi • +74,8%", tStart: 7.5, tEnd: 16 }
+        ],
         caption: "Nas etapas um e dois, combinamos leitura visual precisa dos gráficos com pesquisa em fontes oficiais do governo para enriquecer o contexto de cada ação sem inventar dados."
       },
       {
@@ -202,7 +234,15 @@
         body: "Construímos barras 3D isométricas animadas, tooltips com cálculo de percentual empenhado, setas discretas e links diretos para o Power BI.",
         nodes: ["Design", "3D SVG", "Tooltips", "Power BI"],
         activeStep: 3,
-        caption: "Nas etapas três e quatro, aplicamos a identidade visual do Governo do Brasil, gráficos 3D em SVG, tooltips dinâmicos e acesso direto aos painéis em Power BI."
+        slides: [
+          { img: "s15", label: "SLIDE 15 • PAINEL IRRIGAÇÃO (SUBFUNÇÃO 607)", tStart: 0, focus: { x: 0.52, y: 0.20, w: 0.41, h: 0.62, tag: "POWER BI • 607" } },
+          { img: "s16", label: "SLIDE 16 • PAINEL PLOAs (MIDR)", tStart: 8.0, focus: { x: 0.52, y: 0.20, w: 0.41, h: 0.62, tag: "SÉRIE PLOAs" } }
+        ],
+        highlights: [
+          { label: "ETAPAS", value: "03 e 04", tStart: 1.0, tEnd: 7.5 },
+          { label: "INTEGRAÇÃO", value: "2 Painéis BI", tStart: 7.5, tEnd: 16 }
+        ],
+        caption: "Nas etapas três e quatro, aplicamos a identidade visual do Governo do Brasil, gráficos 3D em SVG, tooltips dinâmicos e acesso direto aos dois painéis em Power BI."
       },
       {
         title: "4. QA & Publicação Contínua",
@@ -212,6 +252,13 @@
         body: "Após testar em navegador real sem erros, publicamos no GitHub Pages com .nojekyll e agentes.md, pronto para fixar como guia Site no Teams.",
         nodes: ["Browser QA", ".nojekyll", "Pages", "Teams"],
         activeStep: 4,
+        slides: [
+          { img: "s12", label: "SLIDE 12 • VALIDAÇÃO VISUAL (R$ 15,7 bi RAP)", tStart: 0, focus: { x: 0.56, y: 0.14, w: 0.12, h: 0.10, tag: "0 ERROS DE LAYOUT" } }
+        ],
+        highlights: [
+          { label: "ETAPAS", value: "05 e 06", tStart: 1.0, tEnd: 8.0 },
+          { label: "QUALIDADE", value: "0 erros • HTTPS", tStart: 8.0, tEnd: 16 }
+        ],
         caption: "Nas etapas cinco e seis, validamos tudo em navegador real, documentamos o projeto no arquivo agentes.md e publicamos no GitHub Pages para uso imediato no Microsoft Teams."
       },
       {
@@ -222,7 +269,14 @@
         body: "No final do infográfico, copie o Prompt Modelo pronto, anexe seu próximo PDF ou PPTX e repita o fluxo com identidade oficial e QA.",
         nodes: ["Anexar PDF", "Diretrizes", "Validar", "Publicar"],
         activeStep: 4,
-        caption: "Para replicar essa experiência em novas reuniões, acesse o infográfico, copie o Prompt Modelo pronto e anexe o novo material-base da sua diretoria."
+        slides: [
+          { img: "info", label: "INFOGRÁFICO • PLAYBOOK EM 5 PASSOS + PROMPT", tStart: 0, focus: { x: 0.08, y: 0.80, w: 0.84, h: 0.18, tag: "PLAYBOOK 5 PASSOS" } }
+        ],
+        highlights: [
+          { label: "ROTEIRO", value: "5 Passos", tStart: 2.0, tEnd: 9.0 },
+          { label: "PROMPT", value: "Pronto p/ copiar", tStart: 8.0, tEnd: 15 }
+        ],
+        caption: "Para replicar essa experiência em cinco passos nas próximas reuniões, acesse o infográfico, copie o Prompt Modelo pronto e anexe o novo material-base da sua diretoria."
       }
     ];
 
@@ -283,16 +337,12 @@
       utter.rate = 0.98;
       isSpeakingScene = true;
       currentUtterance = utter;
-      utter.onend = () => {
-        if (currentUtterance === utter) isSpeakingScene = false;
-      };
-      utter.onerror = () => {
-        if (currentUtterance === utter) isSpeakingScene = false;
-      };
+      utter.onend = () => { if (currentUtterance === utter) isSpeakingScene = false; };
+      utter.onerror = () => { if (currentUtterance === utter) isSpeakingScene = false; };
       window.speechSynthesis.speak(utter);
     }
 
-    function drawWrappedCentered(text, cx, startY, maxWidth, lineHeight) {
+    function drawWrapped(text, x, startY, maxWidth, lineHeight, maxLines) {
       const words = text.split(" ");
       let line = "";
       const lines = [];
@@ -306,15 +356,16 @@
         }
       }
       if (line.trim()) lines.push(line.trim());
-      lines.slice(0, 2).forEach((ln, idx) => {
-        ctx.fillText(ln, cx, startY + idx * lineHeight);
+      lines.slice(0, maxLines).forEach((ln, idx) => {
+        ctx.fillText(ln, x, startY + idx * lineHeight);
       });
     }
 
     function drawFrame(t) {
       const { index, localTime, scene } = getSceneAt(t);
-      const progress = Math.min(1, localTime / 1.1);
+      const progress = Math.min(1, localTime / 0.9);
       const ease = 1 - Math.pow(1 - progress, 3);
+      const pulse = 0.5 + 0.5 * Math.sin(localTime * 5.2);
 
       const grad = ctx.createLinearGradient(0, 0, 1280, 720);
       grad.addColorStop(0, "#061826");
@@ -322,87 +373,179 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1280, 720);
 
-      const barColors = ["#1351b4", "#00a859", "#ffd100", "#e61e2a"];
-      barColors.forEach((c, i) => {
+      ["#1351b4", "#00a859", "#ffd100", "#e61e2a"].forEach((c, i) => {
         ctx.fillStyle = c;
         ctx.fillRect(i * 320, 0, 320, 8);
       });
 
+      // Coluna esquerda: texto + fluxo de 4 passos + KPIs em destaque
       ctx.fillStyle = "#00e075";
-      ctx.font = "700 18px 'JetBrains Mono', monospace";
-      ctx.fillText(scene.kicker, 72, 92);
+      ctx.font = "700 16px 'JetBrains Mono', monospace";
+      ctx.fillText(scene.kicker, 56, 76);
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "700 48px 'Fraunces', Georgia, serif";
-      ctx.fillText(scene.heading, 72, 158);
+      ctx.font = "700 38px 'Fraunces', Georgia, serif";
+      drawWrapped(scene.heading, 56, 124, 480, 44, 2);
 
       ctx.fillStyle = "rgba(255,255,255,0.88)";
-      ctx.font = "500 24px 'Plus Jakarta Sans', sans-serif";
-      const words = scene.body.split(" ");
-      let line = "";
-      let y = 222;
-      for (const w of words) {
-        const test = line + w + " ";
-        if (ctx.measureText(test).width > 1100) {
-          ctx.fillText(line, 72, y);
-          line = w + " ";
-          y += 35;
-        } else {
-          line = test;
-        }
-      }
-      ctx.fillText(line, 72, y);
+      ctx.font = "500 19px 'Plus Jakarta Sans', sans-serif";
+      drawWrapped(scene.body, 56, 222, 480, 27, 4);
 
-      const startX = 110;
-      const boxW = 220;
-      const gap = 65;
-      const boxY = 380;
+      // Fluxo animado compacto de 4 passos (lado esquerdo)
+      const startX = 56;
+      const boxW = 108;
+      const gap = 16;
+      const boxY = 352;
 
       scene.nodes.forEach((label, idx) => {
         const bx = startX + idx * (boxW + gap);
-        const nodeProgress = Math.max(0, Math.min(1, (ease * 4 - idx * 0.45)));
+        const nodeProgress = Math.max(0, Math.min(1, (ease * 4 - idx * 0.4)));
+        const isHighlighted = idx < scene.activeStep;
 
         if (idx < scene.nodes.length - 1) {
-          ctx.strokeStyle = "rgba(255, 209, 0, 0.7)";
-          ctx.lineWidth = 4;
+          ctx.strokeStyle = "rgba(255, 209, 0, 0.65)";
+          ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.moveTo(bx + boxW + 8, boxY + 52);
-          ctx.lineTo(bx + boxW + 8 + (gap - 16) * nodeProgress, boxY + 52);
+          ctx.moveTo(bx + boxW + 2, boxY + 33);
+          ctx.lineTo(bx + boxW + 2 + (gap - 4) * nodeProgress, boxY + 33);
           ctx.stroke();
         }
 
         ctx.save();
-        ctx.globalAlpha = 0.25 + 0.75 * nodeProgress;
-        const isHighlighted = idx < scene.activeStep;
+        ctx.globalAlpha = 0.28 + 0.72 * nodeProgress;
         ctx.fillStyle = isHighlighted ? "#1351b4" : "rgba(255,255,255,0.1)";
         ctx.strokeStyle = isHighlighted ? "#ffd100" : "rgba(255,255,255,0.28)";
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(bx, boxY, boxW, 104, 18);
+        ctx.roundRect(bx, boxY, boxW, 66, 12);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = "#ffd100";
-        ctx.font = "700 14px 'JetBrains Mono', monospace";
+        ctx.font = "700 10.5px 'JetBrains Mono', monospace";
         ctx.textAlign = "center";
-        ctx.fillText(`PASSO 0${idx + 1}`, bx + boxW / 2, boxY + 38);
+        ctx.fillText(`0${idx + 1}`, bx + boxW / 2, boxY + 23);
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "700 22px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText(label, bx + boxW / 2, boxY + 72);
+        ctx.font = "700 14px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(label, bx + boxW / 2, boxY + 47);
         ctx.restore();
       });
       ctx.textAlign = "left";
 
-      ctx.fillStyle = "rgba(5, 17, 38, 0.88)";
+      // Cards de Números em Destaque (sincronizados com o áudio)
+      scene.highlights.forEach((hl, idx) => {
+        const isHot = localTime >= hl.tStart && localTime <= hl.tEnd;
+        const hx = 56 + idx * 246;
+        const hy = 442;
+        const hw = 232;
+        const hh = 88;
+
+        ctx.save();
+        if (isHot) {
+          ctx.shadowColor = "rgba(255, 209, 0, 0.55)";
+          ctx.shadowBlur = 16 + pulse * 10;
+        }
+        ctx.fillStyle = isHot ? "rgba(255, 209, 0, 0.16)" : "rgba(255, 255, 255, 0.08)";
+        ctx.strokeStyle = isHot ? "#ffd100" : "rgba(255, 255, 255, 0.22)";
+        ctx.lineWidth = isHot ? 3 : 1.5;
+        ctx.beginPath();
+        ctx.roundRect(hx, hy, hw, hh, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = isHot ? "#ffd100" : "#7dd3fc";
+        ctx.font = "700 11.5px 'JetBrains Mono', monospace";
+        ctx.fillText(hl.label, hx + 14, hy + 28);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 22px 'JetBrains Mono', monospace";
+        ctx.fillText(hl.value, hx + 14, hy + 62);
+      });
+
+      // Coluna direita: Imagem REAL do slide ou infográfico referenciado
+      let activeSlide = scene.slides[0];
+      for (const s of scene.slides) {
+        if (localTime >= s.tStart) activeSlide = s;
+      }
+
+      const sx = 574;
+      const sy = 64;
+      const sw = 650;
+      const sh = 366; // 16:9
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+      ctx.shadowBlur = 26;
+      ctx.fillStyle = "#ffffff";
       ctx.beginPath();
-      ctx.roundRect(64, 578, 1152, 104, 16);
+      ctx.roundRect(sx, sy, sw, sh, 16);
+      ctx.fill();
+      ctx.restore();
+
+      const imgObj = SLIDE_IMAGES[activeSlide.img];
+      if (imgObj && imgObj.complete && imgObj.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(sx, sy, sw, sh, 16);
+        ctx.clip();
+        ctx.globalAlpha = Math.min(1, 0.3 + 0.7 * ease);
+        ctx.drawImage(imgObj, sx, sy, sw, sh);
+
+        if (activeSlide.focus) {
+          const fx = sx + activeSlide.focus.x * sw;
+          const fy = sy + activeSlide.focus.y * sh;
+          const fw = activeSlide.focus.w * sw;
+          const fh = activeSlide.focus.h * sh;
+
+          ctx.strokeStyle = "#e61e2a";
+          ctx.lineWidth = 3 + pulse * 2;
+          ctx.shadowColor = "rgba(255, 209, 0, 0.9)";
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.roundRect(fx - 4, fy - 4, fw + 8, fh + 8, 10);
+          ctx.stroke();
+
+          ctx.font = "800 11.5px 'JetBrains Mono', monospace";
+          const tagW = Math.max(132, ctx.measureText(activeSlide.focus.tag).width + 24);
+          const tagX = Math.min(sx + sw - tagW - 10, Math.max(sx + 10, fx));
+          const tagY = Math.max(sy + 8, fy - 30);
+          ctx.fillStyle = "#ffd100";
+          ctx.beginPath();
+          ctx.roundRect(tagX, tagY, tagW, 24, 999);
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "#071d41";
+          ctx.fillText(activeSlide.focus.tag, tagX + 12, tagY + 16);
+        }
+        ctx.restore();
+      }
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.12)";
+      ctx.beginPath();
+      ctx.roundRect(sx, sy + sh + 14, sw, 42, 12);
+      ctx.fill();
+
+      ctx.fillStyle = "#00e075";
+      ctx.font = "700 13.5px 'JetBrains Mono', monospace";
+      ctx.fillText("TELA REAL REFERENCIADA:", sx + 16, sy + sh + 40);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 13.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(activeSlide.label, sx + 225, sy + sh + 40);
+
+      // Legenda inferior
+      ctx.fillStyle = "rgba(5, 17, 38, 0.90)";
+      ctx.beginPath();
+      ctx.roundRect(56, 574, 1168, 106, 16);
       ctx.fill();
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
-      drawWrappedCentered(scene.caption, 640, 620, 1080, 30);
+      drawWrapped(scene.caption, 640, 616, 1090, 30, 2);
       ctx.textAlign = "left";
 
       scrubberFill.style.width = `${(t / TOTAL_DURATION) * 100}%`;
@@ -454,86 +597,90 @@
       }
     }
 
-    let accTime = 0;
-    chaptersEl.innerHTML = SCENES.map((s, i) => {
-      const start = accTime;
-      accTime += s.duration;
-      return `<button class="chap-btn" data-start="${start}" data-idx="${i}" type="button">${s.title}</button>`;
-    }).join("");
-
-    chaptersEl.querySelectorAll(".chap-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        stopSpeech();
-        currentTime = Number(b.dataset.start);
-        lastSpokenScene = -1;
-        drawFrame(currentTime);
-        if (isPlaying) {
-          lastSpokenScene = Number(b.dataset.idx);
-          speakScene(lastSpokenScene);
-        }
-      });
-    });
-
     btnPlay.addEventListener("click", togglePlay);
     document.getElementById("stageWrap").addEventListener("click", togglePlay);
+
     btnRestart.addEventListener("click", () => {
-      stopSpeech();
       currentTime = 0;
       lastSpokenScene = -1;
       drawFrame(0);
       if (!isPlaying) togglePlay();
     });
+
     btnVoice.addEventListener("click", () => {
       voiceEnabled = !voiceEnabled;
       btnVoice.classList.toggle("is-active", voiceEnabled);
       btnVoice.textContent = voiceEnabled ? "🔊 Narração: ON" : "🔇 Narração: OFF";
       if (!voiceEnabled) stopSpeech();
+      else if (isPlaying) speakScene(getSceneAt(currentTime).index);
     });
+
     scrubber.addEventListener("click", (e) => {
-      stopSpeech();
       const rect = scrubber.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       currentTime = ratio * TOTAL_DURATION;
       lastSpokenScene = -1;
       drawFrame(currentTime);
+      if (isPlaying && voiceEnabled) speakScene(getSceneAt(currentTime).index);
+    });
+
+    let accChap = 0;
+    SCENES.forEach((s) => {
+      const startSec = accChap;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chap-btn";
+      b.textContent = s.title;
+      b.addEventListener("click", () => {
+        currentTime = startSec + 0.01;
+        lastSpokenScene = -1;
+        drawFrame(currentTime);
+        if (!isPlaying) togglePlay();
+        else if (voiceEnabled) speakScene(getSceneAt(currentTime).index);
+      });
+      chaptersEl.appendChild(b);
+      accChap += s.duration;
     });
 
     btnExport.addEventListener("click", () => {
       if (!canvas.captureStream || !window.MediaRecorder) {
-        alert("Seu navegador não suporta exportação direta de vídeo WebM.");
+        alert("Seu navegador não suporta exportação direta via MediaRecorder.");
         return;
       }
+      btnExport.textContent = "⏺ Gravando vídeo...";
+      btnExport.disabled = true;
       const stream = canvas.captureStream(30);
       const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
       const chunks = [];
-      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
       recorder.onstop = () => {
         const blob = new Blob(chunks, { type: "video/webm" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "tutorial-infografico-midr.webm";
+        a.download = "video-tutorial-infografico-midr.webm";
         a.click();
+        URL.revokeObjectURL(url);
         btnExport.textContent = "⬇ Baixar Vídeo (.webm)";
         btnExport.disabled = false;
       };
-      stopSpeech();
+
       currentTime = 0;
       lastSpokenScene = -1;
       isPlaying = true;
       btnPlay.textContent = "⏸ Pausar";
-      btnExport.textContent = "⏺ Gravando...";
-      btnExport.disabled = true;
       recorder.start();
       requestAnimationFrame(loop);
-      const checkDone = setInterval(() => {
-        if (!isPlaying && recorder.state === "recording") {
-          clearInterval(checkDone);
+
+      const checkEnd = setInterval(() => {
+        if (!isPlaying || currentTime >= TOTAL_DURATION) {
+          clearInterval(checkEnd);
           recorder.stop();
         }
-      }, 400);
+      }, 250);
     });
 
+    SLIDE_IMAGES.info.onload = () => drawFrame(currentTime);
     drawFrame(0);
   </script>
 </body>
