@@ -963,6 +963,47 @@ body::before {
   animation: fadeUp 0.7s var(--ease-spring) 0.28s both;
 }
 
+.closing-resources {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.closing-resource-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid rgba(7, 29, 65, 0.14);
+  background: #f8fafc;
+  color: var(--gov-navy);
+  box-shadow: 0 6px 18px rgba(7, 29, 65, 0.06);
+  transition: transform 0.22s var(--ease-spring), background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.closing-resource-btn:hover {
+  transform: translateY(-3px);
+  background: var(--gov-blue);
+  color: #ffffff;
+  border-color: var(--gov-blue);
+}
+
+.closing-resource-btn--info {
+  border-color: rgba(0, 168, 89, 0.35);
+}
+
+.closing-resource-btn--info:hover {
+  background: var(--br-green);
+  border-color: var(--br-green);
+}
+
 /* ==========================================================================
    DOCK INFERIOR E DRAWER DE CONTEXTO
    ========================================================================== */
