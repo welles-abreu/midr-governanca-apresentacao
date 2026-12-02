@@ -416,6 +416,31 @@
 
     stage.innerHTML = html;
 
+    // Setas laterais discretas (do 2º ao penúltimo slide: ambas; no último slide: apenas esquerda)
+    const card = stage.querySelector(".slide-card");
+    if (card && currentIndex > 0) {
+      const isLast = currentIndex === DATA.slides.length - 1;
+      const prevArrow = document.createElement("button");
+      prevArrow.type = "button";
+      prevArrow.className = `slide-side-arrow ${isLast ? "slide-side-arrow--prev-closing" : "slide-side-arrow--prev"}`;
+      prevArrow.title = "Slide Anterior (←)";
+      prevArrow.setAttribute("aria-label", "Slide Anterior");
+      prevArrow.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`;
+      prevArrow.addEventListener("click", () => renderSlide(currentIndex - 1));
+      card.appendChild(prevArrow);
+
+      if (!isLast) {
+        const nextArrow = document.createElement("button");
+        nextArrow.type = "button";
+        nextArrow.className = "slide-side-arrow slide-side-arrow--next";
+        nextArrow.title = "Próximo Slide (→)";
+        nextArrow.setAttribute("aria-label", "Próximo Slide");
+        nextArrow.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+        nextArrow.addEventListener("click", () => renderSlide(currentIndex + 1));
+        card.appendChild(nextArrow);
+      }
+    }
+
     // Bind botão da capa
     const btnStart = document.getElementById("btnStartDeck");
     if (btnStart) {
