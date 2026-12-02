@@ -34,7 +34,7 @@ window.PRESENTATION_DATA = {
       title: "Reunião Comitê Governança",
       subtitle: "Ministério da Integração e do Desenvolvimento Regional",
       dateLocation: "BRASÍLIA, NOVEMBRO DE 2025",
-      badge: "Governo Federal • União e Reconstrução",
+      badge: "Governo do Brasil • Do lado do povo brasileiro",
       contextTitle: "Comitê de Governança — MIDR",
       contextBody: "Apresentação executiva da Diretoria de Orçamento e Finanças (DIORF), vinculada à Secretaria-Executiva do MIDR, consolidando a evolução orçamentária das principais ações ministeriais e dos Restos a Pagar (RAP)."
     },
