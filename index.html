@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reunião Comitê Governança — MIDR / DIORF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de progresso superior -->
+  <div class="top-progress" aria-hidden="true">
+    <div class="top-progress__fill" id="progressFill"></div>
+  </div>
+
+  <!-- Cabeçalho institucional flutuante (oculto na capa/encerramento ou sutil) -->
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-header__brand">
+      <span class="hud-dot"></span>
+      <span class="hud-org">MIDR • DIORF</span>
+      <span class="hud-sep">|</span>
+      <span class="hud-chapter" id="hudChapter">Abertura</span>
+    </div>
+    <div class="hud-header__actions">
+      <button class="hud-btn" id="btnContext" title="Contexto Institucional (Tecla I)" aria-label="Contexto Institucional">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Contexto</span>
+      </button>
+      <button class="hud-btn" id="btnOverview" title="Visão Geral dos Slides (Tecla O)" aria-label="Visão Geral">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Slides</span>
+      </button>
+      <button class="hud-btn" id="btnFullscreen" title="Tela Cheia (Tecla F)" aria-label="Tela Cheia">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Palco principal da apresentação -->
+  <main class="stage" id="stage" aria-live="polite"></main>
+
+  <!-- Tooltip global para os gráficos -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Drawer de Contexto Institucional Real -->
+  <aside class="context-drawer" id="contextDrawer" aria-hidden="true">
+    <div class="context-drawer__header">
+      <span class="context-drawer__badge">Informação Institucional Verificada</span>
+      <button class="context-drawer__close" id="closeContext" aria-label="Fechar">&times;</button>
+    </div>
+    <h3 class="context-drawer__title" id="contextTitle"></h3>
+    <p class="context-drawer__body" id="contextBody"></p>
+    <div class="context-drawer__meta">
+      <p><strong>Fonte de Referência:</strong> Apresentação Comitê de Governança MIDR/DIORF, Portal Gov.br, SIOP e Portal da Transparência.</p>
+      <p><strong>Nota Metodológica:</strong> Valores dos gráficos lidos a partir das séries visuais oficiais (dados de 2026 até 6 de novembro).</p>
+    </div>
+  </aside>
+
+  <!-- Dock inferior de navegação e capítulos -->
+  <nav class="hud-dock" aria-label="Navegação da apresentação">
+    <button class="nav-arrow" id="btnPrev" title="Slide Anterior (←)" aria-label="Slide Anterior">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="chapter-pills" id="chapterPills"></div>
+
+    <div class="slide-counter" id="slideCounter">1 / 17</div>
+
+    <button class="nav-arrow" id="btnNext" title="Próximo Slide (→ ou Espaço)" aria-label="Próximo Slide">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </nav>
+
+  <!-- Modal de Visão Geral (Grid de Slides) -->
+  <div class="overview-modal" id="overviewModal" aria-hidden="true" role="dialog" aria-label="Visão Geral dos Slides">
+    <div class="overview-modal__inner">
+      <div class="overview-modal__top">
+        <div>
+          <h2>Visão Geral da Apresentação</h2>
+          <p>Comitê de Governança • Ministério da Integração e do Desenvolvimento Regional (DIORF)</p>
+        </div>
+        <button class="overview-modal__close" id="closeOverview" aria-label="Fechar Visão Geral">&times;</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
