@@ -206,6 +206,48 @@ body::before {
   }
 }
 
+/* Setas laterais discretas dentro do slide */
+.slide-side-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(7, 29, 65, 0.1);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--gov-navy);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 25;
+  opacity: 0.48;
+  box-shadow: 0 4px 14px rgba(7, 29, 65, 0.08);
+  transition: opacity 0.2s, transform 0.2s var(--ease-spring), background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.slide-side-arrow:hover {
+  opacity: 1;
+  background: var(--gov-blue);
+  color: #ffffff;
+  border-color: var(--gov-blue);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.slide-side-arrow--prev {
+  left: 36px;
+}
+
+.slide-side-arrow--prev-closing {
+  left: 18px;
+}
+
+.slide-side-arrow--next {
+  right: 14px;
+}
+
 /* Faixa lateral modernista (presente nos slides internos, inspirada no PDF) */
 .left-ribbon {
   position: absolute;
