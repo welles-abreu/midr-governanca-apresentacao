@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vídeo Tutorial 1 — Conteúdo da Apresentação MIDR / DIORF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #071d41;
+      --blue: #1351b4;
+      --green: #00a859;
+      --yellow: #ffd100;
+      --red: #e61e2a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #051126;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .topbar {
+      width: min(1060px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .topbar-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-badge {
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .back-link {
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .player-shell {
+      width: min(1060px, 100%);
+      background: #0b1b3a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #071d41;
+      cursor: pointer;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls {
+      padding: 14px 20px 18px;
+      background: rgba(7, 29, 65, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .scrubber {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .scrubber-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--yellow), var(--blue));
+      transition: width 0.08s linear;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn--primary {
+      background: var(--yellow);
+      color: var(--navy);
+      border-color: var(--yellow);
+    }
+    .btn--primary:hover { background: #ffe047; }
+    .btn.is-active {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .time-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .chapters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chap-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .chap-btn.is-current {
+      background: var(--blue);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-title">
+      <span class="topbar-badge">Vídeo Tutorial 1</span>
+      <span>Explicação da Apresentação — Comitê de Governança MIDR / DIORF</span>
+    </div>
+    <a class="back-link" href="./">← Voltar à Apresentação</a>
+  </div>
+
+  <div class="player-shell">
+    <div class="canvas-stage" id="stageWrap">
+      <canvas id="videoCanvas" width="1280" height="720"></canvas>
+    </div>
+
+    <div class="controls">
+      <div class="scrubber" id="scrubber"><div class="scrubber-fill" id="scrubberFill"></div></div>
+      <div class="controls-row">
+        <div class="ctrl-group">
+          <button class="btn btn--primary" id="btnPlay" type="button">▶ Reproduzir</button>
+          <button class="btn" id="btnRestart" type="button">↺ Reiniciar</button>
+          <button class="btn is-active" id="btnVoice" type="button">🔊 Narração: ON</button>
+          <span class="time-code" id="timeCode">00:00 / 00:48</span>
+        </div>
+        <div class="ctrl-group">
+          <button class="btn" id="btnExport" type="button">⬇ Baixar Vídeo (.webm)</button>
+        </div>
+      </div>
+      <div class="chapters" id="chapters"></div>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = [
+      {
+        title: "1. Abertura & DIORF",
+        duration: 8,
+        kicker: "CENA 01 • GOVERNO DO BRASIL • MIDR",
+        heading: "Reunião Comitê de Governança",
+        body: "Consolidação executiva da Diretoria de Orçamento e Finanças (DIORF) sobre a execução orçamentária de 2023 a 2026 (até 6 de novembro).",
+        bars: [65, 78, 92, 100],
+        labels: ["2023", "2024", "2025", "2026"],
+        caption: "Bem-vindo ao resumo guiado da apresentação do Comitê de Governança da Diretoria de Orçamento e Finanças do MIDR."
+      },
+      {
+        title: "2. Ações 2000 & 22BO",
+        duration: 8,
+        kicker: "CENA 02 • CUSTEIO E DEFESA CIVIL",
+        heading: "Ação 2000 e Ação 22BO (Emergências)",
+        body: "Ação 2000 mantém a administração direta (R$ 120 mi em 2026). A Ação 22BO atende desastres via S2iD/CPDC, com pico extraordinário de R$ 3,05 bi em 2024.",
+        bars: [102, 305, 92, 168],
+        labels: ["2023", "2024", "2025", "2026"],
+        caption: "Na Ação 22BO, a dotação extraordinária atingiu R$ 3,05 bilhões em 2024 para resposta rápida a desastres climáticos."
+      },
+      {
+        title: "3. Ação 00SX & RPs",
+        duration: 8,
+        kicker: "CENA 03 • DESENVOLVIMENTO LOCAL",
+        heading: "Ação 00SX — Todos RPs vs. Emendas",
+        body: "Apoia projetos produtivos e infraestrutura local nos territórios da PNDR. Em 2026, soma R$ 3,50 bi em dotação, com forte participação dos RPs 6, 7 e 8.",
+        bars: [418, 222, 333, 350],
+        labels: ["2023", "2024", "2025", "2026"],
+        caption: "A Ação 00SX concentra recursos discricionários (RP 2) e emendas parlamentares (RPs 6, 7 e 8) via Transferegov."
+      },
+      {
+        title: "4. Calha Norte (1211)",
+        duration: 8,
+        kicker: "CENA 04 • AMAZÔNIA E FRONTEIRAS",
+        heading: "Ação 1211 — Programa Calha Norte",
+        body: "Transferido para a gestão civil do MIDR em janeiro de 2025. O orçamento saltou +74,8% entre 2025 (R$ 655 mi) e 2026 (R$ 1,15 bi).",
+        bars: [0, 0, 65.5, 114.5],
+        labels: ["2023", "2024", "2025", "2026"],
+        caption: "Sob gestão do MIDR desde 2025, a Ação 1211 cresceu 74,8% em 2026, impulsionada pelas emendas parlamentares."
+      },
+      {
+        title: "5. Evolução RAP",
+        duration: 8,
+        kicker: "CENA 05 • VISÃO CONSOLIDADA MIDR",
+        heading: "Restos a Pagar (RAP) — Todo MIDR",
+        body: "O estoque de RAP inscrito (R$ 15,7 bi em 2026) supera a dotação anual (R$ 11,5 bi), refletindo obras plurianuais e emendas em execução.",
+        bars: [145, 169, 150, 157],
+        labels: ["2023", "2024", "2025", "2026"],
+        caption: "No consolidado do MIDR, o estoque de Restos a Pagar inscritos em 2026 soma R$ 15,7 bilhões frente a R$ 11,5 bi da LOA."
+      },
+      {
+        title: "6. Painéis Power BI",
+        duration: 8,
+        kicker: "CENA 06 • TRANSPARÊNCIA ATIVA",
+        heading: "Painel Irrigação & Painel PLOAs",
+        body: "Nos slides 15 e 16, clique diretamente nos cards à direita para abrir os relatórios interativos no Power BI da Subfunção 607 e da Série PLOAs.",
+        bars: [85, 95, 110, 130],
+        labels: ["BI 607", "PLOAs", "DIORF", "MIDR"],
+        caption: "Por fim, os slides 15 e 16 conectam diretamente aos painéis Power BI de Irrigação e da série de dados PLOAs."
+      }
+    ];
+
+    const TOTAL_DURATION = SCENES.reduce((acc, s) => acc + s.duration, 0);
+    const canvas = document.getElementById("videoCanvas");
+    const ctx = canvas.getContext("2d");
+    const scrubber = document.getElementById("scrubber");
+    const scrubberFill = document.getElementById("scrubberFill");
+    const timeCode = document.getElementById("timeCode");
+    const btnPlay = document.getElementById("btnPlay");
+    const btnRestart = document.getElementById("btnRestart");
+    const btnVoice = document.getElementById("btnVoice");
+    const btnExport = document.getElementById("btnExport");
+    const chaptersEl = document.getElementById("chapters");
+
+    let currentTime = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let lastTimestamp = null;
+    let lastSpokenScene = -1;
+
+    function fmt(sec) {
+      const s = Math.floor(sec);
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function getSceneAt(t) {
+      let acc = 0;
+      for (let i = 0; i < SCENES.length; i++) {
+        if (t < acc + SCENES[i].duration || i === SCENES.length - 1) {
+          return { index: i, localTime: t - acc, scene: SCENES[i] };
+        }
+        acc += SCENES[i].duration;
+      }
+    }
+
+    function speakScene(index) {
+      if (!voiceEnabled || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(SCENES[index].caption);
+      utter.lang = "pt-BR";
+      utter.rate = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function drawFrame(t) {
+      const { index, localTime, scene } = getSceneAt(t);
+      const progress = Math.min(1, localTime / 1.1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+
+      // Fundo institucional gradiente
+      const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+      grad.addColorStop(0, "#071d41");
+      grad.addColorStop(1, "#0d387a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1280, 720);
+
+      // Mosaico geométrico decorativo à direita
+      ctx.save();
+      ctx.globalAlpha = 0.16;
+      ctx.fillStyle = "#00a859";
+      ctx.beginPath(); ctx.arc(1180, 120, 180, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffd100";
+      ctx.beginPath(); ctx.arc(1220, 340, 120, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#e61e2a";
+      ctx.fillRect(1080, 480, 200, 240);
+      ctx.restore();
+
+      // Barra superior colorida
+      const barColors = ["#00a859", "#ffd100", "#1351b4", "#e61e2a"];
+      barColors.forEach((c, i) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(i * 320, 0, 320, 8);
+      });
+
+      // Kicker
+      ctx.fillStyle = "#ffd100";
+      ctx.font = "700 18px 'JetBrains Mono', monospace";
+      ctx.fillText(scene.kicker, 72, 95);
+
+      // Título da cena
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 50px 'Fraunces', Georgia, serif";
+      ctx.fillText(scene.heading, 72, 162);
+
+      // Texto explicativo com quebra de linha
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.font = "500 24px 'Plus Jakarta Sans', sans-serif";
+      const words = scene.body.split(" ");
+      let line = "";
+      let y = 225;
+      for (const w of words) {
+        const test = line + w + " ";
+        if (ctx.measureText(test).width > 620) {
+          ctx.fillText(line, 72, y);
+          line = w + " ";
+          y += 36;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line, 72, y);
+
+      // Card de gráfico animado à direita
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.strokeStyle = "rgba(255,255,255,0.18)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(745, 130, 460, 420, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      const maxVal = Math.max(...scene.bars, 100);
+      const colors = ["#2563eb", "#00a859", "#ea580c", "#ffd100"];
+      scene.bars.forEach((val, idx) => {
+        const bx = 790 + idx * 98;
+        const fullH = (val / maxVal) * 260;
+        const h = fullH * ease;
+        const by = 465 - h;
+        ctx.fillStyle = colors[idx % colors.length];
+        ctx.beginPath();
+        ctx.roundRect(bx, by, 58, Math.max(4, h), 8);
+        ctx.fill();
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "700 17px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(scene.labels[idx], bx + 29, 502);
+      });
+      ctx.textAlign = "left";
+
+      // Legenda / Legenda falada (Subtitles)
+      ctx.fillStyle = "rgba(5, 17, 38, 0.86)";
+      ctx.beginPath();
+      ctx.roundRect(64, 595, 1152, 82, 16);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(scene.caption, 640, 644, 1080);
+      ctx.textAlign = "left";
+
+      // Atualiza UI
+      scrubberFill.style.width = `${(t / TOTAL_DURATION) * 100}%`;
+      timeCode.textContent = `${fmt(t)} / ${fmt(TOTAL_DURATION)}`;
+      document.querySelectorAll(".chap-btn").forEach((b, i) => {
+        b.classList.toggle("is-current", i === index);
+      });
+    }
+
+    function loop(ts) {
+      if (!isPlaying) { lastTimestamp = null; return; }
+      if (lastTimestamp !== null) {
+        const dt = (ts - lastTimestamp) / 1000;
+        currentTime += dt;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = TOTAL_DURATION;
+          isPlaying = false;
+          btnPlay.textContent = "▶ Reproduzir";
+          window.speechSynthesis?.cancel();
+        }
+      }
+      lastTimestamp = ts;
+      const { index } = getSceneAt(currentTime);
+      if (index !== lastSpokenScene && isPlaying) {
+        lastSpokenScene = index;
+        speakScene(index);
+      }
+      drawFrame(currentTime);
+      if (isPlaying) requestAnimationFrame(loop);
+    }
+
+    function togglePlay() {
+      if (currentTime >= TOTAL_DURATION) currentTime = 0;
+      isPlaying = !isPlaying;
+      btnPlay.textContent = isPlaying ? "⏸ Pausar" : "▶ Reproduzir";
+      if (isPlaying) {
+        lastSpokenScene = -1;
+        requestAnimationFrame(loop);
+      } else {
+        window.speechSynthesis?.cancel();
+      }
+    }
+
+    // Inicializa capítulos
+    let accTime = 0;
+    chaptersEl.innerHTML = SCENES.map((s, i) => {
+      const start = accTime;
+      accTime += s.duration;
+      return `<button class="chap-btn" data-start="${start}" data-idx="${i}" type="button">${s.title}</button>`;
+    }).join("");
+
+    chaptersEl.querySelectorAll(".chap-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        currentTime = Number(b.dataset.start);
+        lastSpokenScene = -1;
+        drawFrame(currentTime);
+        if (isPlaying) speakScene(Number(b.dataset.idx));
+      });
+    });
+
+    btnPlay.addEventListener("click", togglePlay);
+    document.getElementById("stageWrap").addEventListener("click", togglePlay);
+    btnRestart.addEventListener("click", () => {
+      currentTime = 0;
+      lastSpokenScene = -1;
+      drawFrame(0);
+      if (!isPlaying) togglePlay();
+    });
+    btnVoice.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      btnVoice.classList.toggle("is-active", voiceEnabled);
+      btnVoice.textContent = voiceEnabled ? "🔊 Narração: ON" : "🔇 Narração: OFF";
+      if (!voiceEnabled) window.speechSynthesis?.cancel();
+    });
+    scrubber.addEventListener("click", (e) => {
+      const rect = scrubber.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      currentTime = ratio * TOTAL_DURATION;
+      lastSpokenScene = -1;
+      drawFrame(currentTime);
+    });
+
+    // Exportar para .webm usando MediaRecorder
+    btnExport.addEventListener("click", () => {
+      if (!canvas.captureStream || !window.MediaRecorder) {
+        alert("Seu navegador não suporta exportação direta de vídeo WebM.");
+        return;
+      }
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "tutorial-apresentacao-midr.webm";
+        a.click();
+        btnExport.textContent = "⬇ Baixar Vídeo (.webm)";
+        btnExport.disabled = false;
+      };
+      currentTime = 0;
+      isPlaying = true;
+      btnPlay.textContent = "⏸ Pausar";
+      btnExport.textContent = "⏺ Gravando...";
+      btnExport.disabled = true;
+      recorder.start();
+      requestAnimationFrame(loop);
+      setTimeout(() => {
+        if (recorder.state === "recording") recorder.stop();
+      }, TOTAL_DURATION * 1000 + 300);
+    });
+
+    drawFrame(0);
+  </script>
+</body>
+</html>
