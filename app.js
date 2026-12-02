@@ -384,6 +384,20 @@
             <div class="closing-center">
               <h1 class="closing-title">${slide.title}</h1>
               <p class="closing-sub">${slide.subtitle}</p>
+              <div class="closing-resources">
+                <a class="closing-resource-btn closing-resource-btn--info" href="infografico.html" target="_blank" rel="noopener noreferrer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-2"/></svg>
+                  <span>Infográfico do Processo</span>
+                </a>
+                <a class="closing-resource-btn closing-resource-btn--vid" href="video-apresentacao.html" target="_blank" rel="noopener noreferrer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Vídeo Tutorial: Apresentação</span>
+                </a>
+                <a class="closing-resource-btn closing-resource-btn--vid2" href="video-infografico.html" target="_blank" rel="noopener noreferrer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Vídeo Tutorial: Infográfico</span>
+                </a>
+              </div>
             </div>
             <div class="closing-footer">
               ${renderBrandLockup()}
